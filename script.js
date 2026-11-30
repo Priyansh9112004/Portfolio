@@ -93,9 +93,9 @@ window.addEventListener("load", () => {
   renderer.setSize(window.innerWidth,window.innerHeight);
   renderer.setClearColor(0x000000,0);
   const world=new THREE.Group();scene.add(world);
-  const pink=new THREE.MeshBasicMaterial({color:0xff328f,wireframe:true,transparent:true,opacity:.68});
-  const violet=new THREE.MeshBasicMaterial({color:0x9b63ff,wireframe:true,transparent:true,opacity:.42});
-  const glow=new THREE.MeshBasicMaterial({color:0xff70c1,transparent:true,opacity:.8});
+  const pink=new THREE.MeshBasicMaterial({color:0x00e5ff,wireframe:true,transparent:true,opacity:.68});
+  const violet=new THREE.MeshBasicMaterial({color:0xa78bfa,wireframe:true,transparent:true,opacity:.42});
+  const glow=new THREE.MeshBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.8});
   const ring=new THREE.Mesh(new THREE.TorusGeometry(4.6,.008,8,180),pink);ring.rotation.set(1.15,.25,.4);world.add(ring);
   const ring2=new THREE.Mesh(new THREE.TorusGeometry(6.3,.006,8,180),violet);ring2.rotation.set(.5,1.1,-.4);world.add(ring2);
   const cube=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),pink);cube.position.set(5.2,1.8,-3);world.add(cube);
@@ -110,7 +110,7 @@ window.addEventListener("load", () => {
   const count=850,positions=new Float32Array(count*3);
   for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*32;positions[i*3+1]=(Math.random()-.5)*22;positions[i*3+2]=(Math.random()-.5)*16-4}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-  const particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0xff8acb,size:.035,transparent:true,opacity:.58}));scene.add(particles);
+  const particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0xc4b5fd,size:.035,transparent:true,opacity:.58}));scene.add(particles);
   scene.add(new THREE.AmbientLight(0xffffff,.5));
   let mx=0,my=0,scroll=0;
   window.addEventListener('pointermove',e=>{mx=(e.clientX/window.innerWidth-.5)*.7;my=(e.clientY/window.innerHeight-.5)*.5},{passive:true});

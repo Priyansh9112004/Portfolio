@@ -1086,6 +1086,8 @@ main .section.reveal-active {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .about-lead {
@@ -1151,6 +1153,8 @@ main .section.reveal-active {
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .credential-tag {
@@ -1174,8 +1178,10 @@ main .section.reveal-active {
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 6px 12px;
   font-size: 12.5px;
 }
 
@@ -1188,6 +1194,8 @@ main .section.reveal-active {
   color: var(--secondary);
   font-family: var(--font-mono);
   font-size: 12px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 /* Hanging Physics Photo Rig */
@@ -1353,9 +1361,17 @@ main .section.reveal-active {
   padding: 28px;
   border-radius: 22px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.skill-tile > div {
+  flex: 1 1 210px;
+  min-width: 0;
 }
 
 .skill-tile h3 {
@@ -1363,12 +1379,14 @@ main .section.reveal-active {
   font-weight: 600;
   color: #fff;
   margin-bottom: 6px;
+  overflow-wrap: break-word;
 }
 
 .skill-tile p {
   color: var(--muted);
   font-size: 13.5px;
   line-height: 1.65;
+  overflow-wrap: break-word;
 }
 
 .skill-badge {
@@ -1459,6 +1477,8 @@ main .section.reveal-active {
 .tool-interactive {
   padding: 32px;
   border-radius: 24px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .tool-badge {
@@ -1471,6 +1491,10 @@ main .section.reveal-active {
   color: var(--secondary);
   font: 700 11px var(--font-mono);
   letter-spacing: 0.12em;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.45;
 }
 
 .tool-narrative h3 {
@@ -1479,12 +1503,14 @@ main .section.reveal-active {
   line-height: 1.28;
   color: #fff;
   margin-bottom: 12px;
+  overflow-wrap: break-word;
 }
 
 .tool-narrative p {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.8;
+  overflow-wrap: break-word;
 }
 
 .tool-tags {
@@ -1493,6 +1519,7 @@ main .section.reveal-active {
   flex-wrap: wrap;
   gap: 8px;
   list-style: none;
+  max-width: 100%;
 }
 
 .tool-tags li {
@@ -1502,6 +1529,8 @@ main .section.reveal-active {
   background: rgba(255, 42, 95, 0.08);
   color: var(--secondary);
   font: 500 12px var(--font-mono);
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .tool-applied {
@@ -1539,18 +1568,23 @@ main .section.reveal-active {
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .lab-title {
   font: 700 11px var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--primary);
+  overflow-wrap: break-word;
 }
 
 .lab-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .lab-tab {
@@ -1560,6 +1594,7 @@ main .section.reveal-active {
   background: rgba(255, 255, 255, 0.03);
   color: var(--muted);
   font: 600 11px var(--font-mono);
+  max-width: 100%;
 }
 
 .lab-tab:hover,
@@ -1570,13 +1605,24 @@ main .section.reveal-active {
 }
 
 .code-console {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 18px;
   border-radius: 12px;
   border: 1px solid rgba(255, 74, 128, 0.22);
   background: rgba(5, 2, 5, 0.9);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   font: 400 12.5px/1.65 var(--font-mono);
   color: #f3dce5;
+}
+
+.code-console code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
 }
 
 .code-console .kw { color: #ff4778; font-weight: 600; }
@@ -1903,6 +1949,8 @@ main .section.reveal-active {
   flex-direction: column;
   border-radius: 22px;
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .project-card.is-hidden {
@@ -1951,6 +1999,8 @@ main .section.reveal-active {
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .project-category {
@@ -1959,6 +2009,7 @@ main .section.reveal-active {
   font: 700 10.5px var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.14em;
+  overflow-wrap: break-word;
 }
 
 .project-content h3 {
@@ -1966,12 +2017,14 @@ main .section.reveal-active {
   font-size: 21px;
   font-weight: 600;
   color: #fff;
+  overflow-wrap: break-word;
 }
 
 .project-content > p {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.75;
+  overflow-wrap: break-word;
 }
 
 .project-points {
@@ -1983,6 +2036,7 @@ main .section.reveal-active {
 
 .project-points li {
   margin-bottom: 6px;
+  overflow-wrap: break-word;
 }
 
 .tech-stack {
@@ -1990,6 +2044,7 @@ main .section.reveal-active {
   padding-top: 14px;
   color: var(--secondary) !important;
   font: 600 12px var(--font-mono) !important;
+  overflow-wrap: break-word;
 }
 
 .project-links {
@@ -2442,10 +2497,12 @@ footer p:first-child {
   .about-grid,
   .tool-stage,
   .tool-stage.reverse {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .about-right {
     position: static;
+    min-width: 0;
+    max-width: 100%;
   }
 }
 
@@ -2503,11 +2560,16 @@ footer p:first-child {
   .projects-grid,
   .credentials-row,
   .achievements-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 767px) {
+  .glass:not(.glass-grid-card):not(.glass-panel-dense)::after,
+  .grid-blur::before,
+  .red-halo {
+    inset: 0;
+  }
   .hero-shell {
     min-height: 760px;
   }
@@ -2524,57 +2586,195 @@ footer p:first-child {
   .hero-eyebrow {
     font-size: 9.5px;
     letter-spacing: 0.1em;
+    max-width: 100%;
   }
   .hero-headline {
-    font-size: clamp(2.05rem, 9.5vw, 3rem);
+    font-size: clamp(1.9rem, 9.2vw, 3rem);
+    overflow-wrap: break-word;
   }
   .hero-meta,
   .shard-hint {
     display: none;
   }
+  .hero-ctas {
+    gap: 10px;
+  }
   .section {
-    padding: 68px 16px;
+    padding: 64px 16px;
+  }
+  .section-heading,
+  .section-heading-lg {
+    font-size: clamp(1.48rem, 6.8vw, 2.2rem);
+    overflow-wrap: break-word;
+    max-width: 100%;
   }
   .stat-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .stat-item {
     border-right: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 32px 24px;
+    padding: 28px 20px;
+    min-width: 0;
   }
   .stat-item:last-child {
     border-bottom: 0;
   }
+  .about-panel,
+  .tool-narrative,
+  .tool-interactive,
+  .contact-panel {
+    padding: 24px 18px;
+  }
+  .tool-narrative h3 {
+    font-size: 21px;
+  }
+  .lab-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lab-tabs {
+    width: 100%;
+  }
+  .code-console {
+    padding: 14px;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
   .pbi-kpis,
   .pipeline-steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .excel-row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .excel-row span,
+  .excel-row code {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .pbi-bar-row {
-    grid-template-columns: 110px 1fr 52px;
+    grid-template-columns: minmax(0, 96px) minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .project-img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 220px;
+  }
+  .project-content {
+    padding: 20px 18px;
   }
   .experience-header {
     flex-direction: column;
   }
   .experience-card {
-    margin-left: 28px;
-    padding: 22px;
+    margin-left: 24px;
+    padding: 20px 18px;
+    min-width: 0;
+    max-width: calc(100% - 24px);
   }
   .experience-card::before {
-    left: -27px;
+    left: -23px;
   }
   .experience-timeline::before {
     left: 7px;
   }
+  .experience-date {
+    white-space: normal;
+  }
   .projects-spline-stage {
     height: 300vh;
   }
+  .tech-capsules {
+    width: 100%;
+    gap: 14px;
+  }
   .tech-capsule {
-    width: 120px;
-    height: 164px;
+    width: calc(50% - 7px);
+    max-width: 144px;
+    min-width: 0;
+    height: 160px;
+    gap: 12px;
+    padding: 12px;
+  }
+  .contact-quick-card {
+    padding: 16px 18px;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .quick-val {
+    font-size: 15px;
+  }
+  .quick-arrow {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header {
+    padding: 10px 12px 0;
+  }
+  .navbar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  .section {
+    padding: 56px 14px;
+  }
+  .stats-section {
+    padding: 44px 14px 52px;
+  }
+  .about-panel,
+  .tool-narrative,
+  .tool-interactive,
+  .contact-panel,
+  .credential-card,
+  .achievement-card,
+  .skill-tile {
+    padding: 20px 15px;
+  }
+  .schema-node {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .experience-card {
+    margin-left: 20px;
+    padding: 18px 14px;
+    max-width: calc(100% - 20px);
+  }
+  .experience-card::before {
+    left: -19px;
+  }
+  .experience-card h3 {
+    font-size: 19px;
+  }
+  .venom-host {
+    min-width: 176px;
+    max-width: 100%;
+  }
+  .hero-btn-secondary,
+  .contact-btn {
+    padding: 11px 18px;
+    font-size: 12px;
+    max-width: 100%;
+  }
+  .contact-quick-card {
+    padding: 14px;
+  }
+  .quick-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+  .quick-val {
+    font-size: 14px;
   }
 }
 

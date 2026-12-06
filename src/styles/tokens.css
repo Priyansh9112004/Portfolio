@@ -1,0 +1,24 @@
+:root {
+  /* Prismatic BI Engine — Obsidian Graphite, Ice-Cyan & Crimson Prism */
+  --bg-void: #05070e;
+  --bg-abyss: #0a0f1d;
+  --bg-elevated: #11192e;
+
+  /* Ink & Contrast Hierarchy */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7c8ba1;
+
+  /* Architectural Hairline Rules */
+  --border-hairline: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(248, 250, 252, 0.32);
+
+  /* Signal Accents — Telemetry Cyan + Crimson-Prism + Mint */
+  --accent-primary: #38bdf8;
+  --accent-primary-dim: #0284c7;
+  --accent-crimson: #f43f5e;
+  --accent-secondary: #818cf8;
+  --accent-emerald: #10b981;
+
+  --ease-chamber: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -18,7 +18,7 @@ const FALLBACK_NODES = [
   { id: 'python-eda', label: 'Python & Pandas', x: 140, y: 175, stage: 'PREP & EDA' },
   { id: 'excel-sheets', label: 'Excel & Sheets', x: 420, y: 72, stage: 'VALIDATE' },
   { id: 'power-bi', label: 'Power BI & DAX', x: 420, y: 175, stage: 'MODEL & BI' },
-  { id: 'seo-web', label: 'SEO & Web Ops', x: 700, y: 72, stage: 'CONTEXT' },
+  { id: 'git-workflow', label: 'Git & Workflow', x: 700, y: 72, stage: 'TOOLING' },
   { id: 'bi-storytelling', label: 'KPI Storytelling', x: 700, y: 175, stage: 'DECISIONS' },
 ];
 
@@ -28,7 +28,7 @@ const FALLBACK_EDGES: [string, string][] = [
   ['python-eda', 'power-bi'],
   ['excel-sheets', 'power-bi'],
   ['power-bi', 'bi-storytelling'],
-  ['seo-web', 'bi-storytelling'],
+  ['git-workflow', 'bi-storytelling'],
 ];
 
 function Skills2DFallback({
@@ -248,7 +248,7 @@ export function SkillsPage() {
               Verified Project Integration by Skill
             </h2>
             <p className="mt-1 text-xs text-silver">
-              Measured share of the 6 documented analytics projects using each core tool.
+              Measured share across documented analytics case studies ({PROJECTS.length} active reports).
             </p>
 
             <div className="mt-6 space-y-4">

@@ -8,7 +8,6 @@ import { PageShell } from '../components/layout/PageShell';
 import { Text3DMirror } from '../components/ui/Text3DMirror';
 import { VenomButton } from '../components/ui/VenomButton';
 import { SpatialStage } from '../components/three/SpatialStage';
-import { ShatteredPortraitStage } from '../components/three/ShatteredPortraitStage';
 import { HomeDataset2DFallback } from '../components/three/HomeDataset2DFallback';
 import { BIDistributionPanel } from '../components/charts/BIDistributionPanel';
 import { CORE_CAPABILITIES, PROFILE } from '../data/profile';
@@ -51,17 +50,17 @@ export function HomePage() {
   return (
     <PageShell
       fullBleed
-      title="Priyansh Agarwal — Prismatic BI Portfolio"
-      description="Priyansh Agarwal — Data Analyst Prismatic BI Dashboard combining shattered-glass 3D interactions, SQL/Python/Power BI labs, and multi-domain analytics."
+      title="Priyansh Agarwal — Data Analyst BI Portfolio"
+      description="Priyansh Agarwal — Data Analyst with nearly one year of experience in Excel reporting, SQL, Power BI, and Python dashboards."
     >
-      {/* PRISMATIC EXECUTIVE HERO: SIDE-BY-SIDE 3D CHROME NAME + SHATTERED GLASS PORTRAIT (320px+) */}
+      {/* PRISMATIC EXECUTIVE HERO: SIDE-BY-SIDE 3D CHROME NAME + CLEAN PORTRAIT (320px+) */}
       <section className="border-b border-hairline pb-7 pt-2 sm:pb-9">
         <div className="grid grid-cols-[minmax(0,1fr)_96px] items-start gap-3 min-[360px]:grid-cols-[minmax(0,1fr)_110px] min-[390px]:grid-cols-[minmax(0,1fr)_122px] sm:grid-cols-[minmax(0,1.25fr)_190px] sm:gap-6 lg:grid-cols-[minmax(0,1.35fr)_255px] lg:items-center lg:gap-9">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-telemetry sm:text-[11px]">
-              <span>PRISMATIC BI ENGINE</span>
+              <span>BI WORKSPACE</span>
               <span className="text-crimson">//</span>
-              <span className="hidden text-dim sm:inline">ALWAR, INDIA · </span>
+              <span className="hidden text-dim sm:inline">ALWAR, RAJASTHAN · </span>
               <span>EXCEL · SQL · POWER BI · PYTHON</span>
             </div>
 
@@ -79,7 +78,7 @@ export function HomePage() {
                 DATA ANALYST
               </span>
               <span className="hidden font-mono text-[11px] text-dim sm:inline">
-                HOVER SHARDS TO REFRACT · 6 DOCUMENTED PROJECTS
+                QTN GLOBAL SERVICES · ~1 YEAR EXPERIENCE
               </span>
             </div>
 
@@ -90,7 +89,7 @@ export function HomePage() {
             <div className="mt-4 flex flex-wrap items-center gap-3 sm:mt-6">
               <VenomButton
                 to="/projects"
-                label="Open 6 Dashboards"
+                label="Explore Dashboards"
                 icon={<ArrowRight size={14} weight="bold" aria-hidden="true" />}
               />
               <Link
@@ -102,18 +101,30 @@ export function HomePage() {
             </div>
           </div>
 
+          {/* Right Column: Clean Unobstructed Real Portrait */}
           <div className="min-w-0">
-            <ShatteredPortraitStage
-              src={PROFILE.portraitPath}
-              alt="Portrait of Priyansh Agarwal"
-              name={PROFILE.name}
-              role="DATA ANALYST"
-            />
+            <div className="portrait-rim-frame aspect-[4/5] w-full">
+              <img
+                src={PROFILE.portraitPath}
+                alt="Portrait of Priyansh Agarwal"
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-x-2 bottom-2 z-10 hidden sm:inset-x-3 sm:bottom-3 sm:flex sm:items-end sm:justify-between">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-widest text-telemetry">
+                    DATA ANALYST
+                  </p>
+                  <p className="font-display text-sm font-bold text-luminous">
+                    {PROFILE.name}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* GLOBAL BI SLICER + OPEN KPI STRIP (NO REPETITIVE ROUNDED BOXES) */}
+      {/* GLOBAL BI SLICER + OPEN KPI STRIP */}
       <section ref={stageSectionRef} className="mt-6 space-y-6" aria-labelledby="stage-heading">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
           <div className="flex items-center gap-2.5">
@@ -178,7 +189,7 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Open Hairline KPI Ledger Strip (Distinct Non-Card Axis) */}
+        {/* Open Hairline KPI Ledger Strip */}
         <div className="grid grid-cols-2 gap-5 border-b border-hairline pb-5 lg:grid-cols-4">
           {activeDataset.kpis.map((kpi, idx) => (
             <div
@@ -196,7 +207,7 @@ export function HomePage() {
           ))}
         </div>
 
-        {/* ASYMMETRICAL MULTI-CHART STAGE (7-Col Chamfered 3D Mirror Graph + 5-Col Donut Chart) */}
+        {/* MULTI-CHART STAGE (7-Col Chamfered 3D Mirror Graph + 5-Col Donut Chart) */}
         <div className="grid gap-6 xl:grid-cols-12">
           <div className="prism-chamfer min-w-0 p-4 xl:col-span-7">
             <div className="flex items-center justify-between border-b border-hairline pb-2.5 font-mono text-[10px] uppercase tracking-widest text-dim">
@@ -286,7 +297,7 @@ export function HomePage() {
               to="/projects"
               className="inline-flex items-center gap-1 font-mono text-xs font-bold text-telemetry hover:underline"
             >
-              <span>3D Spline Exhibition (6)</span>
+              <span>All Projects</span>
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
           </div>

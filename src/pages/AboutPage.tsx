@@ -24,16 +24,16 @@ const CHAPTERS = [
   },
   {
     numeral: '02',
-    short: 'SEO & Web Lens',
-    heading: 'Commercial SEO & Website Lens',
-    lead: 'Practical digital operations shaped how I read performance metrics.',
-    body: 'My professional work in SEO and website-related operations at QTN Global Services Pvt. Ltd.—alongside earlier web development work at Bharat Intern—gave me hands-on context for how search behavior, web architecture, and traffic tracking link back to business outcomes.',
+    short: 'QTN Reporting',
+    heading: 'Business Performance & Reporting',
+    lead: 'Nearly one year of commercial data and KPI reporting experience.',
+    body: 'Working at QTN Global Services Pvt. Ltd.—starting as a Data Analyst Intern (Sep 2025 – Dec 2025) and continuing as a Data Analyst (Jan 2026 – Present)—I build daily, weekly, and monthly Excel reports, Pivot Tables, SQL queries, and Power BI visuals to maintain reporting accuracy.',
   },
   {
     numeral: '03',
     short: 'BI Systems',
     heading: 'Business Intelligence Execution',
-    lead: 'Six documented projects built for real analytical interpretation.',
+    lead: 'End-to-end dashboards built for real analytical interpretation.',
     body: 'Using SQL, MySQL, Excel, Power BI, DAX, and Python (Pandas, NumPy, Matplotlib), I build interactive reporting environments across Sports, Financial Risk, E-Commerce, HR Attrition, and Mobility—turning multi-table datasets into executive KPIs and actionable drill-downs.',
   },
 ];
@@ -84,7 +84,7 @@ export function AboutPage() {
   return (
     <PageShell
       title="About — Priyansh Agarwal"
-      description="Analyst profile of Priyansh Agarwal combining commercial SEO and website experience with SQL, Excel, Power BI, and Python analytics."
+      description="Analyst profile of Priyansh Agarwal — Data Analyst with nearly one year of experience in Excel reporting, SQL, Power BI, and Python."
     >
       <SectionRule
         index="02 / PROFILE"
@@ -109,7 +109,7 @@ export function AboutPage() {
                 <MapPin size={13} className="text-crimson-soft" aria-hidden="true" />
                 <span>Alwar, Rajasthan</span>
               </span>
-              <span className="text-telemetry">6 Verified BI Projects</span>
+              <span className="text-telemetry">QTN Global Services · ~1 Yr Exp</span>
             </div>
           </div>
 

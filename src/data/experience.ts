@@ -4,41 +4,43 @@ export interface ExperienceEntry {
   role: string;
   period: string;
   location: string;
-  category: 'Professional Experience' | 'Internship';
+  category: 'Full-Time' | 'Internship';
   summary: string;
   highlights: string[];
-  clarification?: string;
 }
 
 export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   {
-    id: 'qtn-global',
+    id: 'qtn-analyst',
     organization: 'QTN Global Services Pvt. Ltd.',
-    role: 'SEO & Website-Related Work',
-    period: 'Professional Experience',
+    role: 'Data Analyst',
+    period: 'Jan 2026 – Present',
     location: 'Alwar, Rajasthan',
-    category: 'Professional Experience',
+    category: 'Full-Time',
     summary:
-      'Working on SEO and website-related tasks in a commercial setting—supporting website operations, search visibility workflows, and structured tracking.',
+      'Leading daily, weekly, and monthly Excel, SQL, and Power BI reporting workflows to track operational metrics and support management decisions.',
     highlights: [
-      'Executed website-related updates and SEO support tasks.',
-      'Developed practical familiarity with how web structure, search metrics, and operational tracking inform digital performance.',
+      'Build and maintain Excel reports and dashboards for daily, weekly, and monthly business reporting.',
+      'Create Pivot Tables, charts, KPI summaries, and management reports.',
+      'Clean, validate, and organize business data to improve reporting accuracy.',
+      'Prepare trend analysis reports and performance summaries for business review.',
+      'Use SQL and Power BI for data extraction, visualization, and reporting when required.',
     ],
-    clarification:
-      'Presented honestly as SEO and website-related work without claiming dedicated Data Analyst employment tenure.',
   },
   {
-    id: 'bharat-intern',
-    organization: 'Bharat Intern',
-    role: 'Full Stack Development Intern',
-    period: 'August 2024 – September 2024',
-    location: 'Virtual Internship',
+    id: 'qtn-intern',
+    organization: 'QTN Global Services Pvt. Ltd.',
+    role: 'Data Analyst Intern',
+    period: 'Sep 2025 – Dec 2025',
+    location: 'Alwar, Rajasthan',
     category: 'Internship',
     summary:
-      'Completed a virtual Full Stack Development internship (commencing August 18, 2024 per official welcome letter), building responsive web application interfaces.',
+      'Executed operational data collection, cleaning, spreadsheet dashboards, and internal validation checks prior to transitioning into the Data Analyst role.',
     highlights: [
-      'Built responsive frontend components using HTML, CSS, and JavaScript.',
-      'Applied structured version-control and web-development practices.',
+      'Collected, cleaned, and maintained business data using Excel and Google Sheets.',
+      'Prepared daily and weekly performance reports.',
+      'Built charts and dashboards to visualize business metrics.',
+      'Assisted in data validation and reporting for internal teams.',
     ],
   },
 ];
@@ -46,20 +48,20 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
 export const ANALYTICS_DELIVERY_PILLARS = [
   {
     code: 'DEL-01',
-    title: 'Six End-to-End Analytics Projects',
+    title: 'End-to-End Analytics Portfolio',
     detail:
-      'Practical BI and data preparation capability demonstrated across Sports, Finance, E-Commerce, HR, and Mobility datasets.',
+      'Practical BI and data preparation across Sports, Finance, E-Commerce, HR, and Mobility datasets.',
   },
   {
     code: 'DEL-02',
     title: 'Multi-Tool Execution',
     detail:
-      'Hands-on integration of Python (Pandas/NumPy), SQL/MySQL, Excel, and Power BI (Power Query & DAX) from raw data to published dashboards.',
+      'Hands-on integration of Excel, SQL/MySQL, Python (Pandas/NumPy/Matplotlib), and Power BI (Power Query & DAX).',
   },
   {
     code: 'DEL-03',
-    title: 'Honest Scope & Verified Metrics',
+    title: 'Verified Metrics & Live Reports',
     detail:
-      'Every KPI and project output published in this portfolio maps directly to documented repositories and Power BI reports.',
+      'Every KPI and project output published here maps directly to GitHub repositories and interactive Power BI views.',
   },
 ];

@@ -156,12 +156,12 @@ export function Navbar() {
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 border-t border-hairline pt-2.5 font-mono text-[10px]">
               <div>
-                <span className="text-dim">BI Reports</span>
-                <p className="font-bold text-luminous">6 Projects</p>
+                <span className="text-dim">Experience</span>
+                <p className="font-bold text-luminous">~1 Year</p>
               </div>
               <div>
                 <span className="text-dim">Max Scope</span>
-                <p className="font-bold text-telemetry">50,000 Rows</p>
+                <p className="font-bold text-telemetry">50,000+ Rows</p>
               </div>
             </div>
           </div>

@@ -24,7 +24,7 @@ export const PROFILE = {
   portraitPath: '/assets/profile.png',
   availability: 'Available for Data Analyst & BI Roles',
   intro:
-    'Data Analyst working with SQL, Excel, Power BI, and Python to transform operational datasets into clear KPI reporting and interactive decision models—grounded in professional SEO and website operations work and six documented multi-domain analytics projects.',
+    'Data Analyst with nearly one year of professional experience in Excel reporting, dashboard development, data cleaning, and business performance analysis—proficient in Excel, SQL, Power BI, and Python.',
 } as const;
 
 export const ROUTES: RouteItem[] = [
@@ -32,31 +32,31 @@ export const ROUTES: RouteItem[] = [
     index: '01',
     path: '/',
     label: 'Home',
-    summary: 'Kinetic 3D dataset telemetry, core capabilities, and featured work.',
+    summary: 'Interactive BI telemetry workspace, KPI views, and featured dashboards.',
   },
   {
     index: '02',
     path: '/about',
     label: 'About',
-    summary: 'Professional positioning, working principles, and analytical focus.',
+    summary: 'Analyst profile, reporting methodology, and operational focus.',
   },
   {
     index: '03',
     path: '/skills',
     label: 'Skills',
-    summary: 'Interactive tool-to-impact matrix across SQL, Power BI, Python, and Excel.',
+    summary: 'Interactive SQL, Excel, Python, and Power BI workflows and coverage.',
   },
   {
     index: '04',
     path: '/projects',
     label: 'Projects',
-    summary: 'Six documented BI & analytics case studies with live Power BI links.',
+    summary: 'Interactive BI & data analytics case studies with live Power BI links.',
   },
   {
     index: '05',
     path: '/experience',
     label: 'Experience',
-    summary: 'Professional SEO & website work, web internship, and BI delivery.',
+    summary: 'QTN Global Services Data Analyst & Intern track record and BI delivery.',
   },
   {
     index: '06',

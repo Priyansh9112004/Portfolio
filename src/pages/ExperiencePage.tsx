@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Info } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react';
 import { PageShell } from '../components/layout/PageShell';
 import { SectionRule } from '../components/ui/SectionRule';
 import { SpatialStage } from '../components/three/SpatialStage';
@@ -19,9 +19,9 @@ const ExperienceHelixScene = lazy(
 );
 
 const MILESTONE_LABELS = [
-  '01 · QTN Global Services',
-  '02 · Bharat Intern',
-  '03 · 6 Analytics Systems',
+  '01 · Data Analyst (Jan 2026+)',
+  '02 · Analyst Intern (Sep–Dec 2025)',
+  '03 · Applied BI Portfolio',
 ];
 
 function Experience2DFallback({ activeMilestone }: { activeMilestone: number }) {
@@ -77,14 +77,14 @@ export function ExperiencePage() {
   return (
     <PageShell
       title="Experience — Priyansh Agarwal"
-      description="Chronological BI track record of Priyansh Agarwal: SEO and website-related work at QTN Global Services, Bharat Intern Full Stack internship, and six analytics deliverables."
+      description="Chronological Data Analyst track record of Priyansh Agarwal at QTN Global Services Pvt. Ltd. (Sep 2025 – Present) and end-to-end BI deliverables."
     >
       <SectionRule
         index="05 / TRACK RECORD"
         eyebrow="3D Helix Progression"
-        title="Commercial operations &"
+        title="Business reporting &"
         highlight="BI execution."
-        description="Honest record of SEO/website work, virtual Full Stack internship, and documented analytics deliverables."
+        description="Progression from Data Analyst Intern (Sep–Dec 2025) to Data Analyst (Jan 2026 – Present) at QTN Global Services Pvt. Ltd."
       />
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -191,13 +191,6 @@ export function ExperiencePage() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-
-                {entry.clarification && (
-                  <p className="mt-4 flex items-start gap-2 font-mono text-[11px] text-dim">
-                    <Info size={14} className="mt-0.5 shrink-0 text-telemetry" aria-hidden="true" />
-                    <span>{entry.clarification}</span>
-                  </p>
-                )}
               </article>
             ))}
           </div>
@@ -220,7 +213,7 @@ export function ExperiencePage() {
                 to="/projects"
                 className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-telemetry hover:underline"
               >
-                <span>Explore 6 Projects</span>
+                <span>Explore Projects</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>

@@ -148,12 +148,12 @@ export function ProjectsPage() {
   return (
     <PageShell
       title="Projects — Priyansh Agarwal"
-      description="Six verified Data Analyst and Power BI case studies in a curved 3D Spline Exhibition stage with multi-page inspection."
+      description="Interactive Data Analyst and Power BI case studies in a curved 3D Spline Exhibition stage with multi-page inspection."
     >
       <SectionRule
         index="04 / CASE STUDIES"
         eyebrow="3D Spline Dashboard Exhibition"
-        title="Six Power BI reports along"
+        title="Power BI dashboards along"
         highlight="a 3D curved arc."
         description="Click any floating GLSL dashboard plate in the 3D arc—or switch domains below—to examine metrics and inspect multi-page Power BI views."
       />

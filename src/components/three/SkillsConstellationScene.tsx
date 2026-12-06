@@ -22,7 +22,7 @@ const NODE_LAYOUT: NodeConfig[] = [
   { id: 'python-eda', label: 'Python & Pandas', stage: 'PREP & EDA', position: [-2.15, -0.75, -0.28] },
   { id: 'excel-sheets', label: 'Excel & Sheets', stage: 'VALIDATE', position: [-0.15, 0.98, 0.38] },
   { id: 'power-bi', label: 'Power BI & DAX', stage: 'MODEL & BI', position: [0.12, -0.18, 0.05] },
-  { id: 'seo-web', label: 'SEO & Web Ops', stage: 'CONTEXT', position: [2.2, 0.82, -0.18] },
+  { id: 'git-workflow', label: 'Git & Workflow', stage: 'TOOLING', position: [2.2, 0.82, -0.18] },
   { id: 'bi-storytelling', label: 'KPI Storytelling', stage: 'DECISIONS', position: [2.25, -0.62, 0.32] },
 ];
 
@@ -32,7 +32,7 @@ const EDGES: [string, string][] = [
   ['python-eda', 'power-bi'],
   ['excel-sheets', 'power-bi'],
   ['power-bi', 'bi-storytelling'],
-  ['seo-web', 'bi-storytelling'],
+  ['git-workflow', 'bi-storytelling'],
 ];
 
 function createLabelTexture(label: string, stage: string, selected: boolean): THREE.CanvasTexture {

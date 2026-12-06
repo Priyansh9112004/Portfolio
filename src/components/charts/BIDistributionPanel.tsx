@@ -106,7 +106,7 @@ export function BIDistributionPanel({ dataset }: { dataset: TelemetryDataset }) 
       <div className="mt-5 border-t border-hairline pt-4">
         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-dim">
           <span>Verified Dataset Coverage</span>
-          <span className="text-mint">6 Projects</span>
+          <span className="text-mint">Multi-Domain</span>
         </div>
 
         <div className="mt-3 space-y-2">

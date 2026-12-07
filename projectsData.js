@@ -64,7 +64,17 @@ window.PORTFOLIO_PROJECTS = [
       "Designed a 9-page interactive Power BI reporting experience."
     ],
     tags: ["Python", "Pandas", "Power BI", "DAX", "Data Engineering"],
-    screenshots: ["./Assets/cricket360.png"],
+    screenshots: [
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/home.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/matches.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/players.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/batting.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/bowling.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/records.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/player-records.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/teams.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/about.png".replace("Priyansh","Priyansh")
+    ],
     repoUrl: "https://github.com/Priyansh9112004/CRICKET-360",
     liveUrl:
       "https://app.powerbi.com/links/blC_2mVsZQ?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare&bookmarkGuid=9c1eec19-64aa-481c-a6de-88965ba7e0e2"
@@ -101,7 +111,11 @@ window.PORTFOLIO_PROJECTS = [
       "Created a product recommendation workflow."
     ],
     tags: ["Excel", "SQL", "Python", "Power BI"],
-    screenshots: ["./Assets/Sales Dashboard.png"],
+    screenshots: [
+      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/HEAD/customer_dashboard.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/HEAD/recommendation_dashboard.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/HEAD/sales_dashboard.png".replace("Priyansh","Priyansh")
+    ],
     repoUrl: "https://github.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis",
     liveUrl: "https://app.powerbi.com/links/g_q9DTRXTU?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   },
@@ -137,7 +151,13 @@ window.PORTFOLIO_PROJECTS = [
       "Built filters for operational performance analysis."
     ],
     tags: ["Power BI", "Excel"],
-    screenshots: ["./Assets/OLA overall.png"],
+    screenshots: [
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/OLA%20overall.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/OLA%20Revenue.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/OLA%20Cancellation.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/OLA%20Vehicle%20Type.png".replace("Priyansh","Priyansh"),
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/ola%20rating.png".replace("Priyansh","Priyansh")
+    ],
     repoUrl: "https://github.com/Priyansh9112004/ola-sales-performance-dashboard",
     liveUrl:
       "https://app.powerbi.com/links/k4mMMzrhPT?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare&bookmarkGuid=272a5b8f-41e4-4774-b90e-0eb16a6d41c9"

@@ -783,181 +783,65 @@ df[<span class="str">"amount_z"</span>] = (df[<span class="str">"amount"</span>]
       </div>
     </section>
 
-    <!-- 09. 3D SPLINE-TO-GRID PROJECTS + FULL ACCESSIBLE CARDS -->
-    <section class="projects-wrapper" id="projects">
-      <!-- Sticky 3D Catmull-Rom Spline -> 3x2 Grid Stage -->
-      <div class="projects-spline-stage" id="projectsSplineStage">
-        <div class="projects-sticky">
-          <div class="projects-sticky-header">
-            <span class="section-eyebrow">Featured Works</span>
-            <h2 class="section-heading">PROJECTS.</h2>
-            <div class="heading-bar center"></div>
-            <p class="projects-scroll-hint">Scroll to fly 3D dashboards into grid • Click any card to inspect</p>
+    <!-- 09. INTERACTIVE 3D PROJECT SHOWCASE (DATA-DRIVEN) -->
+    <section class="projects-wrapper" id="projects" aria-labelledby="projectsSectionHeading">
+      <div class="projects-shell">
+        <header class="projects-showcase-header">
+          <span class="section-eyebrow">Featured Works</span>
+          <h2 class="section-heading" id="projectsSectionHeading">PROJECTS.</h2>
+          <div class="heading-bar center"></div>
+          <p class="projects-showcase-hint">Interactive 3D Case Study Stage • Scroll for depth &amp; select a project tab below</p>
+        </header>
+
+        <!-- Persistent Central 3D Preview Stage -->
+        <div class="projects-3d-frame glass glass-strong" id="projects3dFrame">
+          <div class="stage-overlay-top" aria-hidden="true">
+            <span class="stage-chip" id="stageProjectCounter">01 / 06</span>
+            <span class="stage-mode-chip" id="stageModeBadge">Static Preview</span>
           </div>
-          <div class="projects-canvas-wrap" id="projectsCanvasWrap" data-no-ripple="true" role="region" aria-label="3D featured projects showcase"></div>
-          <div class="projects-tooltip glass" id="projectsTooltip" aria-hidden="true">
-            <span class="tt-cat" data-c></span>
-            <strong class="tt-title" data-t></strong>
-            <span class="tt-sub" data-s></span>
+
+          <div class="projects-3d-viewport" id="projects3dViewport" data-no-ripple="true" role="region" aria-label="3D interactive project preview">
+            <img id="projectFallbackImg" class="project-fallback-img" src="" alt="" />
+            <div class="project-missing-fallback" id="projectMissingFallback" hidden>
+              <span class="missing-badge">PREVIEW UNAVAILABLE</span>
+              <p class="missing-text" id="projectMissingText">Screenshot asset could not be loaded for this slide.</p>
+            </div>
+            <div class="projects-canvas-wrap" id="projectsCanvasWrap"></div>
+          </div>
+
+          <div class="projects-hud-bar" id="projectsHudBar">
+            <div class="slideshow-controls" id="slideshowControls" role="group" aria-label="Project screenshot slideshow controls">
+              <button type="button" class="hud-ctrl-btn" id="slidePrevBtn" aria-label="Previous screenshot">‹ Prev</button>
+              <button type="button" class="hud-ctrl-btn" id="slideToggleBtn" aria-pressed="false" aria-label="Pause automatic slideshow">❚❚ Pause</button>
+              <button type="button" class="hud-ctrl-btn" id="slideNextBtn" aria-label="Next screenshot">Next ›</button>
+            </div>
+            <div class="slideshow-status">
+              <div class="slide-dots" id="slideDots" role="group" aria-label="Screenshot slides"></div>
+              <span class="slide-counter" id="slideCounter">1 / 1</span>
+            </div>
+            <button type="button" class="hud-inspect-btn" id="showcaseInspectBtn">Inspect Full View ↗</button>
           </div>
         </div>
-      </div>
 
-      <!-- Filterable Project Directory & Direct Links (also acts as Fallback Grid when no WebGL / Reduced Motion) -->
-      <div class="section projects-directory" id="projectsDirectory">
-        <div class="directory-head">
-          <div>
-            <span class="section-eyebrow">Complete Index &amp; Direct Links</span>
-            <h3 class="directory-title">Explore All 6 Analytics Projects</h3>
+        <!-- Compact Dynamic Project Selector Tabs -->
+        <nav class="project-selector-wrap" aria-label="Portfolio project selector">
+          <div class="project-selector-tabs" id="projectSelectorTabs" role="tablist" aria-label="Select portfolio project"></div>
+        </nav>
+
+        <!-- Selected Project Narrative & Links Panel -->
+        <article class="glass glass-panel-card active-project-card" id="activeProjectCard" role="tabpanel" aria-live="polite">
+          <div class="active-project-meta">
+            <span class="project-category" id="activeProjectCategory"></span>
+            <span class="active-project-sub" id="activeProjectSubtitle" hidden></span>
           </div>
-          <div class="project-filters" role="group" aria-label="Filter projects by tool">
-            <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
-            <button type="button" class="filter-btn" data-filter="powerbi">Power BI</button>
-            <button type="button" class="filter-btn" data-filter="python">Python</button>
-            <button type="button" class="filter-btn" data-filter="sql">SQL</button>
-            <button type="button" class="filter-btn" data-filter="excel">Excel</button>
+          <h3 class="active-project-title" id="activeProjectTitle"></h3>
+          <p class="active-project-desc" id="activeProjectDesc" hidden></p>
+          <ul class="project-points active-project-points" id="activeProjectPoints" hidden></ul>
+          <div class="active-project-footer">
+            <div class="active-project-tags" id="activeProjectTags" hidden></div>
+            <div class="active-project-links" id="activeProjectLinks" hidden></div>
           </div>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid">
-          <!-- 1. CRICKET 360 -->
-          <article class="glass glass-panel-card project-card" data-project-id="cricket-360" data-tools="python powerbi">
-            <div class="project-media">
-              <img src="./Assets/cricket360.png" alt="CRICKET 360 Power BI analytics dashboard" class="project-img" loading="lazy" />
-              <button type="button" class="inspect-btn" data-project-id="cricket-360">Inspect Dashboard ↗</button>
-            </div>
-            <div class="project-content">
-              <p class="project-category">Sports Analytics • Data Engineering</p>
-              <h3>CRICKET 360 — End-to-End Cricket Analytics</h3>
-              <p>Built an end-to-end cricket analytics platform covering 22,000+ matches, 13,000+ players, and 11.5M+ ball-by-ball records with automated Python pipelines and a multi-page Power BI dashboard.</p>
-              <ul class="project-points">
-                <li>Engineered and validated large-scale cricket datasets using Python and Pandas.</li>
-                <li>Built player, batting, bowling, team, match, and record-level analytics.</li>
-                <li>Designed a 9-page interactive Power BI reporting experience.</li>
-              </ul>
-              <p class="tech-stack">Python • Pandas • Power BI • DAX • Data Engineering</p>
-              <div class="project-links">
-                <a href="https://github.com/Priyansh9112004/CRICKET-360" target="_blank" rel="noopener noreferrer" class="glass-chip">View GitHub</a>
-                <a href="https://app.powerbi.com/links/blC_2mVsZQ?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&amp;pbi_source=linkShare&amp;bookmarkGuid=9c1eec19-64aa-481c-a6de-88965ba7e0e2" target="_blank" rel="noopener noreferrer" class="glass-red">Live Dashboard</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. Financial Fraud Detection -->
-          <article class="glass glass-panel-card project-card" data-project-id="fraud-detection" data-tools="excel sql python powerbi">
-            <div class="project-media">
-              <img src="./Assets/fraud.png" alt="Financial Fraud Detection and Risk Analytics dashboard" class="project-img" loading="lazy" />
-              <button type="button" class="inspect-btn" data-project-id="fraud-detection">Inspect 3 Pages ↗</button>
-            </div>
-            <div class="project-content">
-              <p class="project-category">Finance Analytics</p>
-              <h3>Financial Fraud Detection &amp; Risk Analytics</h3>
-              <p>Analyzed 50,000+ transactions to identify suspicious activity using transaction frequency, location mismatch, device behaviour, amount anomalies, and customer risk profiling.</p>
-              <ul class="project-points">
-                <li>Designed fraud and risk KPIs for management reporting.</li>
-                <li>Performed data cleaning, EDA, and risk segmentation.</li>
-                <li>Built an interactive multi-page Power BI dashboard.</li>
-              </ul>
-              <p class="tech-stack">Excel • SQL • Python • Power BI</p>
-              <div class="project-links">
-                <a href="https://github.com/Priyansh9112004/Financial-Fraud-Detection-Risk-Analytics" target="_blank" rel="noopener noreferrer" class="glass-chip">View GitHub</a>
-                <a href="https://app.powerbi.com/links/F0ROzT_O5i?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare" target="_blank" rel="noopener noreferrer" class="glass-red">Live Dashboard</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. E-Commerce Recommendation & Sales -->
-          <article class="glass glass-panel-card project-card" data-project-id="ecommerce-sales" data-tools="excel sql python powerbi">
-            <div class="project-media">
-              <img src="./Assets/Sales Dashboard.png" alt="E-Commerce Sales Analysis dashboard" class="project-img" loading="lazy" />
-              <button type="button" class="inspect-btn" data-project-id="ecommerce-sales">Inspect Dashboard ↗</button>
-            </div>
-            <div class="project-content">
-              <p class="project-category">Sales &amp; Customer Analytics</p>
-              <h3>E-Commerce Recommendation &amp; Sales Analysis</h3>
-              <p>Analyzed 7,800+ transaction records to study sales performance, customer behaviour, RFM segments, and product relationships.</p>
-              <ul class="project-points">
-                <li>Completed sales, customer, and RFM analysis.</li>
-                <li>Applied Apriori market-basket analysis.</li>
-                <li>Created a product recommendation workflow.</li>
-              </ul>
-              <p class="tech-stack">Excel • SQL • Python • Power BI</p>
-              <div class="project-links">
-                <a href="https://github.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis" target="_blank" rel="noopener noreferrer" class="glass-chip">View GitHub</a>
-                <a href="https://app.powerbi.com/links/g_q9DTRXTU?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare" target="_blank" rel="noopener noreferrer" class="glass-red">Live Dashboard</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. HR Analytics -->
-          <article class="glass glass-panel-card project-card" data-project-id="hr-analytics" data-tools="powerbi excel">
-            <div class="project-media">
-              <img src="./Assets/HR.png" alt="HR Analytics dashboard" class="project-img" loading="lazy" />
-              <button type="button" class="inspect-btn" data-project-id="hr-analytics">Inspect Dashboard ↗</button>
-            </div>
-            <div class="project-content">
-              <p class="project-category">People Analytics</p>
-              <h3>HR Analytics Dashboard</h3>
-              <p>Built an interactive dashboard to analyze employee attrition, workforce distribution, departmental trends, job roles, and employee demographics.</p>
-              <ul class="project-points">
-                <li>Created attrition and workforce KPIs.</li>
-                <li>Analyzed department and job-role patterns.</li>
-                <li>Designed management-ready visual reports.</li>
-              </ul>
-              <p class="tech-stack">Power BI • Excel</p>
-              <div class="project-links">
-                <a href="https://github.com/Priyansh9112004/HR-Analytics-Dashboard" target="_blank" rel="noopener noreferrer" class="glass-chip">View GitHub</a>
-                <a href="https://app.powerbi.com/links/6czq0Pu778?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare" target="_blank" rel="noopener noreferrer" class="glass-red">Live Dashboard</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. Ola Ride Performance -->
-          <article class="glass glass-panel-card project-card" data-project-id="ola-rides" data-tools="powerbi excel">
-            <div class="project-media">
-              <img src="./Assets/OLA overall.png" alt="Ola ride booking performance dashboard" class="project-img" loading="lazy" />
-              <button type="button" class="inspect-btn" data-project-id="ola-rides">Inspect Dashboard ↗</button>
-            </div>
-            <div class="project-content">
-              <p class="project-category">Mobility Analytics</p>
-              <h3>Ola Ride Performance Dashboard</h3>
-              <p>Tracked ride bookings, revenue, cancellations, customer ratings, payment methods, and vehicle-level performance through an interactive dashboard.</p>
-              <ul class="project-points">
-                <li>Analyzed successful and cancelled bookings.</li>
-                <li>Compared revenue across vehicle categories.</li>
-                <li>Built filters for operational performance analysis.</li>
-              </ul>
-              <p class="tech-stack">Power BI • Excel</p>
-              <div class="project-links">
-                <a href="https://github.com/Priyansh9112004/ola-sales-performance-dashboard" target="_blank" rel="noopener noreferrer" class="glass-chip">View GitHub</a>
-                <a href="https://app.powerbi.com/links/k4mMMzrhPT?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare&bookmarkGuid=272a5b8f-41e4-4774-b90e-0eb16a6d41c9" target="_blank" rel="noopener noreferrer" class="glass-red">Live Dashboard</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6. Rohit Sharma Career Stats -->
-          <article class="glass glass-panel-card project-card" data-project-id="rohit-sharma" data-tools="powerbi excel">
-            <div class="project-media">
-              <img src="./Assets/RS.png" alt="Rohit Sharma career statistics dashboard" class="project-img" loading="lazy" />
-              <button type="button" class="inspect-btn" data-project-id="rohit-sharma">Inspect Dashboard ↗</button>
-            </div>
-            <div class="project-content">
-              <p class="project-category">Sports Analytics</p>
-              <h3>Rohit Sharma Career Statistics Dashboard</h3>
-              <p>Developed an interactive cricket analytics dashboard to evaluate career performance across formats, including runs, centuries, batting average, strike rate, and yearly trends.</p>
-              <ul class="project-points">
-                <li>Compared Test, ODI, and T20I performance.</li>
-                <li>Visualized yearly scoring and milestone trends.</li>
-                <li>Created clear format-level performance summaries.</li>
-              </ul>
-              <p class="tech-stack">Power BI • Excel • Data Visualization</p>
-              <div class="project-links">
-                <a href="https://github.com/Priyansh9112004/rohit-sharma-career-analysis-dashboard" target="_blank" rel="noopener noreferrer" class="glass-chip">View GitHub</a>
-                <a href="https://app.powerbi.com/links/UJBdZJVT5d?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare" target="_blank" rel="noopener noreferrer" class="glass-red">Live Dashboard</a>
-              </div>
-            </div>
-          </article>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -1138,6 +1022,7 @@ df[<span class="str">"amount_z"</span>] = (df[<span class="str">"amount"</span>]
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="venomEngine.js"></script>
   <script src="heroShards.js"></script>
+  <script src="projectsData.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

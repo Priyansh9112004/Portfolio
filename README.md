@@ -95,6 +95,62 @@ Created an interactive sports analytics dashboard to visualize international cri
 
 ---
 
+# 🧩 Adding New Projects (Future-Proof Workflow)
+
+The **Projects** showcase is 100% data-driven via [`projectsData.js`](./projectsData.js). Adding new projects requires **zero changes** to `index.htm`, `style.css`, or `script.js`, and scales cleanly to 20+ projects.
+
+### 2-Step Workflow
+
+1. **Add screenshots to `./Assets/`**
+   - Drop one image (for a static 3D preview) or multiple images (for an automatic looping 3D slideshow) into `Assets/`.
+2. **Append one entry to `window.PORTFOLIO_PROJECTS` in `projectsData.js`**
+   - New entries added at the end automatically appear as the last compact selector tab while preserving existing project order.
+
+### Schema Reference
+
+| Field | Required | Type | Description |
+| :--- | :---: | :--- | :--- |
+| `id` | Yes | `string` | Unique identifier slug (auto-deduplicated safely if repeated). |
+| `tabLabel` | Recommended | `string` | Compact label displayed in the project selector bar (falls back to `title`). |
+| `title` | Yes | `string` | Full project heading displayed in the details panel & modal. |
+| `screenshots` | Yes | `string[]` | One or more image paths (e.g. `["./Assets/new-1.png", "./Assets/new-2.png"]`). |
+| `category` | Optional | `string` | Domain eyebrow badge (defaults to `"Analytics Project"`). |
+| `subtitle` | Optional | `string` | Concise key metrics pill. |
+| `description` | Optional | `string` | Short overview paragraph. |
+| `details` | Optional | `string[]` | Optional highlight bullets. |
+| `tags` | Optional | `string[]` | Technology / tool pills. |
+| `repoUrl` | Optional | `string` | GitHub link (omitted cleanly if missing). |
+| `liveUrl` | Optional | `string` | Live dashboard / demo link (omitted cleanly if missing). |
+
+### Realistic Example
+
+Append this block to the end of `window.PORTFOLIO_PROJECTS` inside `projectsData.js`:
+
+```js
+{
+  id: "supply-chain-control-tower",
+  tabLabel: "Supply Chain BI",
+  title: "Supply Chain & Inventory Control Tower",
+  category: "Operations Analytics",
+  subtitle: "120K+ SKUs · Stockout alerts · Lead-time SLA",
+  description:
+    "Tracked warehouse inventory turnover, vendor OTIF delivery rates, and reorder thresholds across regional hubs.",
+  details: [
+    "Automated safety-stock calculations in SQL and Power Query.",
+    "Built SKU-level stockout risk heatmaps in Power BI."
+  ],
+  tags: ["SQL", "Power BI", "DAX", "Excel"],
+  screenshots: [
+    "./Assets/supply-chain-overview.png",
+    "./Assets/supply-chain-vendors.png"
+  ],
+  repoUrl: "https://github.com/Priyansh9112004/supply-chain-control-tower",
+  liveUrl: "https://app.powerbi.com/links/example-id"
+}
+```
+
+---
+
 # 📫 Contact
 
 📧 Email

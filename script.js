@@ -1636,16 +1636,17 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
     const clock = new THREE.Clock();
     let universeRaf = 0;
     let lastUniverseRenderMs = 0;
-    const minFrameMs = isCoarse || isMobileView ? 28 : 0;
+    let pageSuspended = false;
+    const minFrameMs = isCoarse || isMobileView ? 28 : 1000 / 60;
 
     function scheduleUniverse() {
-      if (universeRaf || document.hidden) return;
+      if (universeRaf || document.hidden || pageSuspended) return;
       universeRaf = requestAnimationFrame(animate);
     }
 
     function animate(now) {
       universeRaf = 0;
-      if (document.hidden) return;
+      if (document.hidden || pageSuspended) return;
 
       if (minFrameMs > 0 && now - lastUniverseRenderMs < minFrameMs) {
         universeRaf = requestAnimationFrame(animate);
@@ -1709,9 +1710,26 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
       universeRaf = requestAnimationFrame(animate);
     }
 
+    function suspendUniverse() {
+      pageSuspended = true;
+      if (universeRaf) {
+        cancelAnimationFrame(universeRaf);
+        universeRaf = 0;
+      }
+    }
+
+    function resumeUniverse() {
+      pageSuspended = false;
+      lastUniverseRenderMs = 0;
+      scheduleUniverse();
+    }
+
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) scheduleUniverse();
+      if (document.hidden) suspendUniverse();
+      else resumeUniverse();
     });
+    window.addEventListener("pagehide", suspendUniverse);
+    window.addEventListener("pageshow", resumeUniverse);
 
     /* Render frame 1 immediately so the restored 3D universe is visible on reveal */
     camera.lookAt(cameraRig.lookX, cameraRig.lookY, cameraRig.lookZ);

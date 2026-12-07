@@ -3,6 +3,16 @@
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Encode spaces/unsafe characters without double-encoding pre-existing %XX escapes */
+  function normalizeAssetUrl(rawUrl) {
+    if (typeof rawUrl !== "string") return "";
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return "";
+    return trimmed.replace(/(%[0-9A-Fa-f]{2})|[^%]+|%/g, (seg, validPct) =>
+      validPct ? validPct : encodeURI(seg)
+    );
+  }
+
   /* =========================================================
    * VERIFIED PROJECT CATALOG BUILDER (DATA-DRIVEN)
    * Loads from `window.PORTFOLIO_PROJECTS` (projectsData.js)
@@ -774,8 +784,16 @@
     }
 
     function showMissingState(show, reason) {
-      viewport.classList.toggle("is-missing", Boolean(show));
-      if (missingBox) missingBox.hidden = !show;
+      const isMissing = Boolean(show);
+      viewport.classList.toggle("is-missing", isMissing);
+      if (isMissing) {
+        if (fallbackImg) {
+          fallbackImg.removeAttribute("src");
+          fallbackImg.alt = "";
+        }
+        if (stage3D) stage3D.clearDisplay();
+      }
+      if (missingBox) missingBox.hidden = !isMissing;
       if (missingText && reason) missingText.textContent = reason;
     }
 
@@ -783,8 +801,6 @@
       if (!fallbackImg) return;
       const src = proj.screenshots[slideIdx] || "";
       if (!src || failedUrls.has(src)) {
-        fallbackImg.removeAttribute("src");
-        fallbackImg.alt = "";
         showMissingState(true, src ? `Screenshot not found: ${src}` : "No screenshots configured for this project.");
         return;
       }
@@ -807,7 +823,7 @@
         showMissingState(true, `Preview unavailable for ${src}`);
       };
       fallbackImg.alt = `${proj.title} — Screenshot ${slideIdx + 1} of ${proj.screenshots.length}`;
-      fallbackImg.src = encodeURI(src);
+      fallbackImg.src = normalizeAssetUrl(src);
     }
 
     function showSlide(slideIdx, animateSwap, isProjectSwitch = false) {
@@ -1274,9 +1290,27 @@
         }
       }
 
+      function resetScreenToBlank() {
+        screenMat.uniforms.uTexA.value = fallbackTex;
+        screenMat.uniforms.uTexB.value = fallbackTex;
+        screenMat.uniforms.uReadyA.value = 0;
+        screenMat.uniforms.uReadyB.value = 0;
+        screenMat.uniforms.uMix.value = 1.0;
+        mixCurrent = 1.0;
+        mixTarget = 1.0;
+      }
+
       function loadSlideTexture(url, opts = {}) {
-        if (!url || failedUrls.has(url)) return;
-        const encoded = encodeURI(url);
+        if (!url || failedUrls.has(url)) {
+          if (!opts.preloadOnly && (opts.token === undefined || opts.token === activeToken)) {
+            resetScreenToBlank();
+            if (!contextLost) renderer.render(scene, camera);
+            if (typeof opts.onError === "function") opts.onError(url);
+          }
+          return;
+        }
+
+        const encoded = normalizeAssetUrl(url);
         const cached = texCache.get(encoded);
         if (cached) {
           touchCache(encoded, cached);
@@ -1284,6 +1318,12 @@
             applyTextureToScreen(cached, opts.animate, opts.fromBlank);
           }
           return;
+        }
+
+        /* Clear stale previous project frame immediately while a new project's first slide loads or may fail */
+        if (!opts.preloadOnly && opts.fromBlank && (opts.token === undefined || opts.token === activeToken)) {
+          resetScreenToBlank();
+          if (!contextLost) renderer.render(scene, camera);
         }
 
         texLoader.load(
@@ -1300,6 +1340,10 @@
           },
           undefined,
           () => {
+            if (!opts.preloadOnly && (opts.token === undefined || opts.token === activeToken)) {
+              resetScreenToBlank();
+              if (!contextLost) renderer.render(scene, camera);
+            }
             if (typeof opts.onError === "function") opts.onError(url);
           }
         );
@@ -1500,9 +1544,9 @@
           loadSlideTexture(url, { preloadOnly: true });
         },
         clearDisplay() {
-          screenMat.uniforms.uReadyA.value = 0;
-          screenMat.uniforms.uReadyB.value = 0;
+          resetScreenToBlank();
           boostFrames = 12;
+          if (!contextLost) renderer.render(scene, camera);
           wakeLoop();
         },
         triggerSwitchPulse() {
@@ -1597,7 +1641,7 @@
     modalTitle.textContent = p.title;
     if (slides.length) {
       modalImage.hidden = false;
-      modalImage.src = encodeURI(slides[safeSlide]);
+      modalImage.src = normalizeAssetUrl(slides[safeSlide]);
       modalImage.alt = `${p.title} — Page ${safeSlide + 1}`;
     } else {
       modalImage.hidden = true;
@@ -1636,7 +1680,7 @@
         pill.addEventListener("click", () => {
           modalGalleryNav.querySelectorAll(".gallery-pill").forEach((x) => x.classList.remove("active"));
           pill.classList.add("active");
-          modalImage.src = encodeURI(src);
+          modalImage.src = normalizeAssetUrl(src);
           modalImage.alt = `${p.title} — Page ${i + 1}`;
         });
         modalGalleryNav.appendChild(pill);

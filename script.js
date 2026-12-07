@@ -1637,6 +1637,7 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
     let universeRaf = 0;
     let lastUniverseRenderMs = 0;
     let pageSuspended = false;
+    let lifecycleSuspended = document.hidden;
     let contextLost = false;
     const minFrameMs = isCoarse || isMobileView ? 28 : 1000 / 60;
 
@@ -1649,7 +1650,8 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
       universeRaf = 0;
       if (document.hidden || pageSuspended || contextLost) return;
 
-      if (minFrameMs > 0 && now - lastUniverseRenderMs < minFrameMs) {
+      /* Small tolerance prevents a 60Hz rAF jitter sample from skipping an entire vsync. */
+      if (minFrameMs > 0 && now - lastUniverseRenderMs + 0.5 < minFrameMs) {
         universeRaf = requestAnimationFrame(animate);
         return;
       }
@@ -1726,11 +1728,18 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) suspendUniverse();
+      lifecycleSuspended = document.hidden;
+      if (lifecycleSuspended) suspendUniverse();
       else resumeUniverse();
     });
-    window.addEventListener("pagehide", suspendUniverse);
-    window.addEventListener("pageshow", resumeUniverse);
+    window.addEventListener("pagehide", () => {
+      lifecycleSuspended = true;
+      suspendUniverse();
+    });
+    window.addEventListener("pageshow", () => {
+      lifecycleSuspended = false;
+      resumeUniverse();
+    });
 
     function handleWebGLContextLost(event) {
       event.preventDefault();
@@ -1741,6 +1750,8 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
 
     function handleWebGLContextRestored() {
       contextLost = false;
+      /* Context loss also suspends the loop; restore lifecycle state before scheduling. */
+      pageSuspended = lifecycleSuspended || document.hidden;
       lastUniverseRenderMs = 0;
       canvas.style.opacity = "1";
       scheduleUniverse();

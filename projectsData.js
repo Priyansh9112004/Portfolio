@@ -65,15 +65,15 @@ window.PORTFOLIO_PROJECTS = [
     ],
     tags: ["Python", "Pandas", "Power BI", "DAX", "Data Engineering"],
     screenshots: [
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/home.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/matches.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/players.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/batting.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/bowling.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/records.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/player-records.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/teams.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/about.png".replace("Priyansh","Priyansh")
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/home.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/matches.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/players.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/batting.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/bowling.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/records.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/player-records.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/teams.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/about.png"
     ],
     repoUrl: "https://github.com/Priyansh9112004/CRICKET-360",
     liveUrl:
@@ -112,9 +112,9 @@ window.PORTFOLIO_PROJECTS = [
     ],
     tags: ["Excel", "SQL", "Python", "Power BI"],
     screenshots: [
-      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/HEAD/customer_dashboard.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/HEAD/recommendation_dashboard.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/HEAD/sales_dashboard.png".replace("Priyansh","Priyansh")
+      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/main/customer_dashboard.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/main/recommendation_dashboard.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/main/sales_dashboard.png"
     ],
     repoUrl: "https://github.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis",
     liveUrl: "https://app.powerbi.com/links/g_q9DTRXTU?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
@@ -152,11 +152,11 @@ window.PORTFOLIO_PROJECTS = [
     ],
     tags: ["Power BI", "Excel"],
     screenshots: [
-      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/OLA%20overall.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/OLA%20Revenue.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/OLA%20Cancellation.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/OLA%20Vehicle%20Type.png".replace("Priyansh","Priyansh"),
-      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/HEAD/ola%20rating.png".replace("Priyansh","Priyansh")
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/OLA%20overall.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/OLA%20Revenue.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/OLA%20Cancellation.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/OLA%20Vehicle%20Type.png",
+      "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/ola%20rating.png"
     ],
     repoUrl: "https://github.com/Priyansh9112004/ola-sales-performance-dashboard",
     liveUrl:

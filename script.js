@@ -1636,18 +1636,22 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
     const clock = new THREE.Clock();
     let universeRaf = 0;
     let lastUniverseRenderMs = 0;
-    const minFrameMs = isCoarse || isMobileView ? 28 : 0;
+    let pageSuspended = false;
+    let lifecycleSuspended = document.hidden;
+    let contextLost = false;
+    const minFrameMs = isCoarse || isMobileView ? 28 : 1000 / 60;
 
     function scheduleUniverse() {
-      if (universeRaf || document.hidden) return;
+      if (universeRaf || document.hidden || pageSuspended || contextLost) return;
       universeRaf = requestAnimationFrame(animate);
     }
 
     function animate(now) {
       universeRaf = 0;
-      if (document.hidden) return;
+      if (document.hidden || pageSuspended || contextLost) return;
 
-      if (minFrameMs > 0 && now - lastUniverseRenderMs < minFrameMs) {
+      /* Small tolerance prevents a 60Hz rAF jitter sample from skipping an entire vsync. */
+      if (minFrameMs > 0 && now - lastUniverseRenderMs + 0.5 < minFrameMs) {
         universeRaf = requestAnimationFrame(animate);
         return;
       }
@@ -1709,9 +1713,52 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
       universeRaf = requestAnimationFrame(animate);
     }
 
+    function suspendUniverse() {
+      pageSuspended = true;
+      if (universeRaf) {
+        cancelAnimationFrame(universeRaf);
+        universeRaf = 0;
+      }
+    }
+
+    function resumeUniverse() {
+      pageSuspended = false;
+      lastUniverseRenderMs = 0;
+      scheduleUniverse();
+    }
+
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) scheduleUniverse();
+      lifecycleSuspended = document.hidden;
+      if (lifecycleSuspended) suspendUniverse();
+      else resumeUniverse();
     });
+    window.addEventListener("pagehide", () => {
+      lifecycleSuspended = true;
+      suspendUniverse();
+    });
+    window.addEventListener("pageshow", () => {
+      lifecycleSuspended = false;
+      resumeUniverse();
+    });
+
+    function handleWebGLContextLost(event) {
+      event.preventDefault();
+      contextLost = true;
+      canvas.style.opacity = "0";
+      suspendUniverse();
+    }
+
+    function handleWebGLContextRestored() {
+      contextLost = false;
+      /* Context loss also suspends the loop; restore lifecycle state before scheduling. */
+      pageSuspended = lifecycleSuspended || document.hidden;
+      lastUniverseRenderMs = 0;
+      canvas.style.opacity = "1";
+      scheduleUniverse();
+    }
+
+    canvas.addEventListener("webglcontextlost", handleWebGLContextLost, false);
+    canvas.addEventListener("webglcontextrestored", handleWebGLContextRestored, false);
 
     /* Render frame 1 immediately so the restored 3D universe is visible on reveal */
     camera.lookAt(cameraRig.lookX, cameraRig.lookY, cameraRig.lookZ);

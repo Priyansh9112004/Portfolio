@@ -176,6 +176,8 @@ button {
   z-index: -3;
   display: block;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 180ms ease;
 }
 
 .scene-vignette {

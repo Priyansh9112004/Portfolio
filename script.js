@@ -1637,16 +1637,17 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
     let universeRaf = 0;
     let lastUniverseRenderMs = 0;
     let pageSuspended = false;
+    let contextLost = false;
     const minFrameMs = isCoarse || isMobileView ? 28 : 1000 / 60;
 
     function scheduleUniverse() {
-      if (universeRaf || document.hidden || pageSuspended) return;
+      if (universeRaf || document.hidden || pageSuspended || contextLost) return;
       universeRaf = requestAnimationFrame(animate);
     }
 
     function animate(now) {
       universeRaf = 0;
-      if (document.hidden || pageSuspended) return;
+      if (document.hidden || pageSuspended || contextLost) return;
 
       if (minFrameMs > 0 && now - lastUniverseRenderMs < minFrameMs) {
         universeRaf = requestAnimationFrame(animate);
@@ -1730,6 +1731,23 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
     });
     window.addEventListener("pagehide", suspendUniverse);
     window.addEventListener("pageshow", resumeUniverse);
+
+    function handleWebGLContextLost(event) {
+      event.preventDefault();
+      contextLost = true;
+      canvas.style.opacity = "0";
+      suspendUniverse();
+    }
+
+    function handleWebGLContextRestored() {
+      contextLost = false;
+      lastUniverseRenderMs = 0;
+      canvas.style.opacity = "1";
+      scheduleUniverse();
+    }
+
+    canvas.addEventListener("webglcontextlost", handleWebGLContextLost, false);
+    canvas.addEventListener("webglcontextrestored", handleWebGLContextRestored, false);
 
     /* Render frame 1 immediately so the restored 3D universe is visible on reveal */
     camera.lookAt(cameraRig.lookX, cameraRig.lookY, cameraRig.lookZ);

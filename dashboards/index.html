@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Power BI Dashboard Viewer | Priyansh Agarwal</title>
+  <meta
+    name="description"
+    content="Dedicated Power BI dashboard viewer for Priyansh Agarwal's analytics projects — inspect embed status, download PBIX files, and view verified dashboards."
+  />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="viewer.css" />
+</head>
+<body>
+  <div class="viewer-bg-grid" aria-hidden="true"></div>
+  <div class="viewer-bg-glow" aria-hidden="true"></div>
+
+  <header class="viewer-header">
+    <nav class="viewer-nav glass-surface" aria-label="Dashboard viewer navigation">
+      <div class="viewer-brand-group">
+        <a href="../index.htm#projects" class="viewer-back-btn" id="viewerBackBtn">
+          ← Return to Portfolio
+        </a>
+        <div class="viewer-brand">
+          <span class="brand-mark">P</span>RIYANSH<span>.</span>
+          <small class="brand-sub">// POWER BI VIEWER</small>
+        </div>
+      </div>
+
+      <div class="viewer-actions" role="group" aria-label="Active report actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="v-btn v-btn-ghost" id="vGithubBtn">
+          GitHub ↗
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="v-btn v-btn-secondary" id="vPbixBtn">
+          Power BI File ↓
+        </a>
+        <button type="button" class="v-btn v-btn-secondary is-disabled" id="vPbixLockedBtn" disabled hidden>
+          PBIX Private 🔒
+        </button>
+        <button type="button" class="v-btn v-btn-primary" id="vFullscreenBtn" aria-pressed="false">
+          ⛶ Full Screen
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="viewer-main">
+    <!-- Active Project Header & Selector -->
+    <section class="viewer-top-bar" aria-label="Dashboard selector and status">
+      <div class="viewer-title-block">
+        <div class="viewer-badges">
+          <span class="v-chip v-chip-red" id="vCategoryChip">Analytics Project</span>
+          <span class="v-chip" id="vDateChip" hidden></span>
+          <span class="v-chip" id="vEmbedStatusBadge">Checking Embed Status</span>
+        </div>
+        <h1 id="vProjectTitle">Interactive Power BI Dashboard Viewer</h1>
+        <p id="vProjectSub" class="v-subtitle"></p>
+      </div>
+
+      <nav class="viewer-selector" aria-label="Select project dashboard">
+        <div class="viewer-tabs" id="vProjectTabs" role="tablist"></div>
+      </nav>
+    </section>
+
+    <!-- Supported Microsoft Power BI Interactive Embed Container -->
+    <section class="viewer-stage-wrap glass-surface" id="viewerStageWrap" aria-label="Power BI report canvas">
+      <div class="viewer-stage-topbar">
+        <span class="stage-meta-mono" id="vStageCounter">01 / 08</span>
+        <span class="stage-meta-mono" id="vStageModeText">POWER BI EMBED STAGE</span>
+        <button type="button" class="stage-mini-fs" id="vStageMiniFs" aria-label="Toggle full screen">⛶ Full Screen</button>
+      </div>
+
+      <!-- True Live Interactive Power BI Iframe (Rendered ONLY when a verified public embedUrl is configured) -->
+      <div class="embed-iframe-shell" id="vEmbedIframeShell" hidden>
+        <iframe
+          id="vPowerBiIframe"
+          title="Interactive Power BI Dashboard"
+          src="about:blank"
+          frameborder="0"
+          allowFullScreen="true"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+
+      <!-- Honest Structured Fallback When Org-Only / Unpublished / Private Governance Applies -->
+      <div class="embed-fallback-panel" id="vFallbackPanel" hidden>
+        <div class="fallback-inner">
+          <span class="fallback-kicker" id="vFallbackKicker">EMBED STATUS // AUTHENTICATION OR PUBLISH REQUIRED</span>
+          <h2 id="vFallbackHeadline">Interactive Iframe Embed Not Publicly Configured Yet</h2>
+          <p id="vFallbackBody"></p>
+
+          <div class="fallback-facts" id="vFallbackFacts"></div>
+
+          <div class="fallback-actions" id="vFallbackActions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clearly Labeled Non-Interactive Reference Gallery -->
+    <section class="viewer-reference-section glass-surface" id="vReferenceSection" aria-label="Static visual captures reference">
+      <div class="ref-head">
+        <div>
+          <span class="v-kicker">VERIFIED REPORT EXPORTS (STATIC REFERENCE)</span>
+          <h2>Exported Report Pages</h2>
+          <p class="ref-note">High-resolution static dashboard exports preserved accurately while interactive iframe embedding requires Microsoft Publish-to-Web confirmation or authenticated access.</p>
+        </div>
+        <div class="ref-pills" id="vRefPills" role="group" aria-label="Report page switcher"></div>
+      </div>
+
+      <div class="ref-canvas">
+        <img id="vRefImage" src="" alt="Static report page preview" />
+      </div>
+    </section>
+  </main>
+
+  <script src="../projectsData.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

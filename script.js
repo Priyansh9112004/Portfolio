@@ -90,6 +90,12 @@
           verification: typeof item.verification === "string" ? item.verification.trim() : "",
           repoPrivate: Boolean(item.repoPrivate),
           repoAccessNote: typeof item.repoAccessNote === "string" ? item.repoAccessNote.trim() : "",
+          pbixUrl: typeof item.pbixUrl === "string" ? item.pbixUrl.trim() : "",
+          pbixLabel: typeof item.pbixLabel === "string" ? item.pbixLabel.trim() : "",
+          pbixTitle: typeof item.pbixTitle === "string" ? item.pbixTitle.trim() : "",
+          pbixMissingLabel: typeof item.pbixMissingLabel === "string" ? item.pbixMissingLabel.trim() : "",
+          pbixMissingReason: typeof item.pbixMissingReason === "string" ? item.pbixMissingReason.trim() : "",
+          embedUrl: typeof item.embedUrl === "string" ? item.embedUrl.trim() : "",
           tags,
           screenshots,
           thumbs: screenshots,
@@ -963,15 +969,32 @@
           }
           linksEl.appendChild(gh);
         }
-        if (proj.liveUrl) {
-          const live = document.createElement("a");
-          live.href = proj.liveUrl;
-          live.target = "_blank";
-          live.rel = "noopener noreferrer";
-          live.className = "glass-red";
-          live.textContent = "Live Dashboard ↗";
-          linksEl.appendChild(live);
+
+        if (proj.pbixUrl) {
+          const pbix = document.createElement("a");
+          pbix.href = proj.pbixUrl;
+          pbix.target = "_blank";
+          pbix.rel = "noopener noreferrer";
+          pbix.className = "glass-chip btn-pbi-file";
+          pbix.textContent = proj.pbixLabel || "Power BI File ↓";
+          if (proj.pbixTitle) pbix.title = proj.pbixTitle;
+          linksEl.appendChild(pbix);
+        } else {
+          const locked = document.createElement("button");
+          locked.type = "button";
+          locked.disabled = true;
+          locked.className = "glass-chip btn-pbi-file is-disabled";
+          locked.textContent = proj.pbixMissingLabel || "PBIX Private 🔒";
+          if (proj.pbixMissingReason) locked.title = proj.pbixMissingReason;
+          linksEl.appendChild(locked);
         }
+
+        const showDash = document.createElement("a");
+        showDash.href = `./dashboards/?project=${encodeURIComponent(proj.id)}`;
+        showDash.className = "glass-red btn-show-dashboard";
+        showDash.textContent = "Show Full Dashboard ↗";
+        linksEl.appendChild(showDash);
+
         linksEl.hidden = linksEl.children.length === 0;
       }
     }
@@ -1669,6 +1692,8 @@
   const modalDesc = document.getElementById("modalDesc");
   const modalTags = document.getElementById("modalTags");
   const modalGithub = document.getElementById("modalGithub");
+  const modalPbix = document.getElementById("modalPbix");
+  const modalPbixLocked = document.getElementById("modalPbixLocked");
   const modalLive = document.getElementById("modalLive");
   const modalAccessNote = document.getElementById("modalAccessNote");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
@@ -1723,9 +1748,25 @@
       modalGithub.href = p.repoUrl || "#";
       modalGithub.textContent = p.repoPrivate ? "GitHub (Private Repo) ↗" : "View GitHub ↗";
     }
+    if (modalPbix && modalPbixLocked) {
+      if (p.pbixUrl) {
+        modalPbix.hidden = false;
+        modalPbixLocked.hidden = true;
+        modalPbix.href = p.pbixUrl;
+        modalPbix.textContent = p.pbixLabel || "Power BI File ↓";
+        if (p.pbixTitle) modalPbix.title = p.pbixTitle;
+      } else {
+        modalPbix.hidden = true;
+        modalPbixLocked.hidden = false;
+        modalPbixLocked.textContent = p.pbixMissingLabel || "PBIX Private 🔒";
+        if (p.pbixMissingReason) modalPbixLocked.title = p.pbixMissingReason;
+      }
+    }
     if (modalLive) {
-      modalLive.hidden = !p.liveUrl;
-      modalLive.href = p.liveUrl || "#";
+      modalLive.hidden = false;
+      modalLive.removeAttribute("target");
+      modalLive.href = `./dashboards/?project=${encodeURIComponent(p.id)}`;
+      modalLive.textContent = "Show Full Dashboard ↗";
     }
 
     if (slides.length > 1) {

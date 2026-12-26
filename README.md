@@ -78,7 +78,8 @@ Target roles:
 ## Architecture Notes
 
 - Zero-build static vanilla web architecture (`index.htm`, `style.css`, `script.js`, `projectsData.js`, `heroShards.js`, `venomEngine.js`) powered by Three.js and GSAP.
-- **Projects Showcase** (`window.PORTFOLIO_PROJECTS` in [`projectsData.js`](./projectsData.js)) automatically controls tab order, 3D stage previews, slideshow navigation, private-repo labeling, and modal galleries.
+- **Projects Showcase** (`window.PORTFOLIO_PROJECTS` in [`projectsData.js`](./projectsData.js)) automatically controls tab order, 3D stage previews, slideshow navigation, private-repo labeling, per-project `.pbix` / `.pbip` download links, interactive embed status, and modal galleries.
+- **Dedicated Dashboard Viewer (`/dashboards/`)** (`dashboards/index.html`, `dashboards/viewer.css`, `dashboards/viewer.js`) provides an 8-project switcher, `← Return to Portfolio` navigation, full-screen staging, direct `app.powerbi.com/view?r=...` iframe mounting where public Publish-to-Web URLs are supplied, and transparent Org Share / Privacy Governance fallbacks alongside static multi-page reference screenshots.
 
 ---
 

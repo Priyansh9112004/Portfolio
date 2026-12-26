@@ -2727,14 +2727,43 @@ main .section.reveal-active {
 .active-project-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
 }
 
-.active-project-links a {
-  padding: 9px 18px;
+.active-project-links a,
+.active-project-links button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 17px;
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-pbi-file {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 133, 179, 0.34);
+  color: var(--secondary);
+}
+
+.btn-pbi-file:hover:not(:disabled) {
+  background: rgba(255, 42, 95, 0.16);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-pbi-file.is-disabled {
+  opacity: 0.56;
+  color: var(--soft);
+  border-color: rgba(255, 255, 255, 0.14);
+  cursor: not-allowed;
+}
+
+.btn-show-dashboard {
+  letter-spacing: 0.02em;
 }
 
 /* =========================================================

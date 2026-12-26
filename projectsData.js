@@ -22,7 +22,13 @@
  * - verification   (string, optional)          Independent QA, SQL/DAX/data checks performed
  * - repoPrivate    (boolean, optional)         Labels GitHub link cleanly when repository is private
  * - repoAccessNote (string, optional)          Explains repository access & on-site preview availability
- * - tags           (string[], optional)
+ * - pbixUrl          (string, optional)          Verified downloadable .pbix or .pbip archive URL
+ * - pbixLabel        (string, optional)          Button text for Power BI File download
+ * - pbixTitle        (string, optional)          Accessible tooltip with size / format context
+ * - pbixMissingLabel (string, optional)          Clean disabled pill label if private/missing
+ * - pbixMissingReason(string, optional)          Tooltip explaining private/missing file status
+ * - embedUrl         (string, optional)          Public Microsoft Power BI Publish-to-Web URL (app.powerbi.com/view?r=...)
+ * - tags             (string[], optional)
  * - screenshots    (string[], required)
  * - repoUrl        (string, optional)
  * - liveUrl        (string, optional)
@@ -49,6 +55,10 @@ window.PORTFOLIO_PROJECTS = [
     repoPrivate: true,
     repoAccessNote:
       "Private Repository — code and raw files stay private while the verified architecture and all 7 high-resolution dashboard pages are inspectable directly in this portfolio.",
+    pbixMissingLabel: "PBIX Private 🔒",
+    pbixMissingReason:
+      "Private healthcare repository — local backup PBIX (11.09 MB, Page 1 draft) and final 7-page PBIP remain private to protect synthetic patient schema.",
+    embedUrl: "",
     tags: ["Python", "Pandas", "MySQL", "SQL", "Excel", "Power BI", "DAX", "TMDL / PBIP"],
     screenshots: [
       "./Assets/ypsm-hospital/01_executive_overview.png",
@@ -91,6 +101,11 @@ window.PORTFOLIO_PROJECTS = [
       "./Assets/ypsm-college/08_Campus_Services.png",
       "./Assets/ypsm-college/09_Faculty_and_Timetable.png"
     ],
+    pbixUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard/archive/refs/heads/main.zip",
+    pbixLabel: "Power BI Project (.pbip) ↓",
+    pbixTitle:
+      "Download finalized 9-page PBIP / TMDL Power BI Project ZIP (no standalone .pbix exported to keep raw synthetic student cache excluded)",
+    embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard"
   },
   {
@@ -119,6 +134,10 @@ window.PORTFOLIO_PROJECTS = [
       "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/teams.png",
       "https://raw.githubusercontent.com/Priyansh9112004/CRICKET-360/main/dashboard/about.png"
     ],
+    pbixUrl: "https://github.com/Priyansh9112004/CRICKET-360/releases/download/v1.0-pbix/CRICKET_360.pbix",
+    pbixLabel: "Power BI File (.pbix) ↓",
+    pbixTitle: "Download CRICKET_360.pbix (271.74 MB, 9 pages, GitHub Release v1.0-pbix)",
+    embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/CRICKET-360",
     liveUrl:
       "https://app.powerbi.com/links/blC_2mVsZQ?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare&bookmarkGuid=9c1eec19-64aa-481c-a6de-88965ba7e0e2"
@@ -139,6 +158,10 @@ window.PORTFOLIO_PROJECTS = [
     ],
     tags: ["Excel", "SQL", "Python", "Power BI"],
     screenshots: ["./Assets/fraud.png", "./Assets/Page 2.png", "./Assets/Page 3.png"],
+    pbixUrl: "https://github.com/Priyansh9112004/Financial-Fraud-Detection-Risk-Analytics/raw/main/Financial%20fraud%20detection.pbix",
+    pbixLabel: "Power BI File (.pbix) ↓",
+    pbixTitle: "Download Financial fraud detection.pbix (7.20 MB)",
+    embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/Financial-Fraud-Detection-Risk-Analytics",
     liveUrl: "https://app.powerbi.com/links/F0ROzT_O5i?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   },
@@ -158,6 +181,10 @@ window.PORTFOLIO_PROJECTS = [
     ],
     tags: ["Power BI", "Power Query", "Excel"],
     screenshots: ["./Assets/HR.png"],
+    pbixUrl: "https://github.com/Priyansh9112004/HR-Analytics-Dashboard/raw/main/HR.pbix",
+    pbixLabel: "Power BI File (.pbix) ↓",
+    pbixTitle: "Download HR.pbix (0.31 MB)",
+    embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/HR-Analytics-Dashboard",
     liveUrl: "https://app.powerbi.com/links/6czq0Pu778?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   },
@@ -181,6 +208,10 @@ window.PORTFOLIO_PROJECTS = [
       "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/main/recommendation_dashboard.png",
       "https://raw.githubusercontent.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/main/sales_dashboard.png"
     ],
+    pbixUrl: "https://github.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/releases/download/v1.0-pbix/E_Commerce_Sales_Dashboard.pbix",
+    pbixLabel: "Power BI File (.pbix) ↓",
+    pbixTitle: "Download E_Commerce_Sales_Dashboard.pbix (4.16 MB, 3 pages, GitHub Release v1.0-pbix)",
+    embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis",
     liveUrl: "https://app.powerbi.com/links/g_q9DTRXTU?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   },
@@ -206,6 +237,10 @@ window.PORTFOLIO_PROJECTS = [
       "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/OLA%20Vehicle%20Type.png",
       "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/ola%20rating.png"
     ],
+    pbixUrl: "https://github.com/Priyansh9112004/ola-sales-performance-dashboard/releases/download/v1.0-pbix/OLA_Sales_Performance_Dashboard.pbix",
+    pbixLabel: "Power BI File (.pbix) ↓",
+    pbixTitle: "Download OLA_Sales_Performance_Dashboard.pbix (4.89 MB, 5 pages, GitHub Release v1.0-pbix)",
+    embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/ola-sales-performance-dashboard",
     liveUrl:
       "https://app.powerbi.com/links/k4mMMzrhPT?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare&bookmarkGuid=272a5b8f-41e4-4774-b90e-0eb16a6d41c9"
@@ -226,6 +261,10 @@ window.PORTFOLIO_PROJECTS = [
     ],
     tags: ["Power BI", "Power Query", "Excel", "Data Visualization"],
     screenshots: ["./Assets/RS.png"],
+    pbixUrl: "https://github.com/Priyansh9112004/rohit-sharma-career-analysis-dashboard/releases/download/v1.0-pbix/Rohit_Sharma_Career_Stats.pbix",
+    pbixLabel: "Power BI File (.pbix) ↓",
+    pbixTitle: "Download Rohit_Sharma_Career_Stats.pbix (0.05 MB, GitHub Release v1.0-pbix)",
+    embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/rohit-sharma-career-analysis-dashboard",
     liveUrl: "https://app.powerbi.com/links/UJBdZJVT5d?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   }

@@ -798,6 +798,8 @@
       visible = entry.isIntersecting;
       if (!visible) release();
       else {
+        rectDirty = true;
+        scrollDirty = true;
         boostUntil = performance.now() + 600;
         scheduleHeroLoop();
       }

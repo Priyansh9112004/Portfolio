@@ -1234,7 +1234,7 @@
       scene.add(floorGrid);
 
       /* Bounded LRU Texture Cache */
-      const MAX_CACHE = 16;
+      const MAX_CACHE = 24;
       const texCache = new Map();
       const texLoader = new THREE.TextureLoader();
 
@@ -1253,7 +1253,14 @@
           const oldestKey = texCache.keys().next().value;
           const oldTex = texCache.get(oldestKey);
           texCache.delete(oldestKey);
-          if (oldTex && oldTex.dispose) oldTex.dispose();
+          if (
+            oldTex &&
+            oldTex !== screenMat.uniforms.uTexA.value &&
+            oldTex !== screenMat.uniforms.uTexB.value &&
+            oldTex.dispose
+          ) {
+            oldTex.dispose();
+          }
         }
       }
 
@@ -1600,6 +1607,18 @@
     viewport.classList.add("is-fallback");
     renderSelectorTabs();
     selectProject(0, { initial: true, skipTransition: true });
+
+    /* Allow cross-section quick links (#sql, #excel, #powerbi, #python) to jump directly to a project tab */
+    document.querySelectorAll("[data-select-project]").forEach((anchor) => {
+      anchor.addEventListener("click", () => {
+        const targetId = anchor.getAttribute("data-select-project");
+        const targetIdx = PROJECTS.findIndex((p) => p.id === targetId);
+        if (targetIdx >= 0) {
+          selectProject(targetIdx, { focusScrollTab: true });
+        }
+      });
+    });
+
     if (!prefersReduced && section.getBoundingClientRect().top < window.innerHeight * 1.6) {
       mount3DDisplay();
     }
@@ -1828,6 +1847,16 @@
       kpis: [["TOTAL PLAYERS", "13,163"], ["TOTAL MATCHES", "22,818"], ["BALL RECORDS", "11.5M+"]],
       bars: [["T20 Format Share", 62.08, "62.1%"], ["ODI Format Share", 13.93, "13.9%"], ["Multi-Page Depth", 90, "9 Pages"]],
       caption: "Verified snapshot from CRICKET 360 Power BI dashboard (Home, Players, Batting, Bowling, Teams, Matches, Records)."
+    },
+    ypsmCollege: {
+      kpis: [["TOTAL STUDENTS", "320"], ["ATTENDANCE LOGS", "34,258"], ["DAX MEASURES", "61"]],
+      bars: [["Effective Attendance", 85.8, "85.8%"], ["Exam Pass Rate", 88.6, "88.6%"], ["Admissions Conv.", 54.7, "54.7%"]],
+      caption: "Verified live snapshot from YPSM College 9-page Star-Schema Power BI Suite (21 tables, 31 relationships, Deneb visuals, synthetic data)."
+    },
+    ypsmHospital: {
+      kpis: [["TOTAL PATIENTS", "18,000"], ["PATIENT VISITS", "76,500"], ["DAX MEASURES", "53"]],
+      bars: [["Payment Collection", 100, "100.0%"], ["Lab Completion", 100, "100.0%"], ["Recommendation Rate", 49.6, "49.6%"]],
+      caption: "Verified live snapshot from YPSM Hospital 7-page Command Centre (18 tables, 38 relationships, 565,257 synthetic rows)."
     },
     ecommerce: {
       kpis: [["TOTAL REVENUE", "₹68.08M"], ["TOTAL ORDERS", "3,000"], ["TOTAL CUSTOMERS", "873"]],

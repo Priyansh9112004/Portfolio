@@ -179,5 +179,57 @@ window.PORTFOLIO_PROJECTS = [
     screenshots: ["./Assets/RS.png"],
     repoUrl: "https://github.com/Priyansh9112004/rohit-sharma-career-analysis-dashboard",
     liveUrl: "https://app.powerbi.com/links/UJBdZJVT5d?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
+  },
+  {
+    id: "ypsm-college",
+    tabLabel: "YPSM College",
+    title: "YPSM College — Student & Academic Intelligence Dashboard",
+    category: "Academic Intelligence • Star-Schema BI",
+    subtitle: "9 pages · 61 DAX measures · 21 tables · Synthetic portfolio data",
+    description:
+      "Designed a 9-page interactive Power BI (PBIP/TMDL) academic intelligence suite integrating Python, MySQL, Excel, and Deneb Vega-Lite visuals across student cohorts, clinical attendance, examinations, admissions, fee collections, scholarships, campus services, and faculty scheduling.",
+    details: [
+      "Refactored the semantic model into a governed star schema with 21 tables, 31 relationships (Calendar + USERELATIONSHIP paths), and 61 verified DAX measures.",
+      "Built a 9-page dashboard tracking 320 students, 34,258 attendance logs (85.8% effective rate), 88.6% exam pass share, 54.7% admissions conversion, and 80 weekly timetable slots.",
+      "Enforced strict analytics governance: isolated fee collections from published schedules, filtered scholarships by approval status, and excluded sensitive demographic attributes."
+    ],
+    tags: ["Power BI", "DAX", "TMDL / PBIP", "SQL (MySQL)", "Python", "Excel", "Deneb"],
+    screenshots: [
+      "./Assets/ypsm-college/01_College_Overview.png",
+      "./Assets/ypsm-college/02_Student_Intelligence.png",
+      "./Assets/ypsm-college/03_Attendance_Analytics.png",
+      "./Assets/ypsm-college/04_Examination_Analytics.png",
+      "./Assets/ypsm-college/05_Admissions_Analytics.png",
+      "./Assets/ypsm-college/06_Finance_Analytics.png",
+      "./Assets/ypsm-college/07_Scholarships.png",
+      "./Assets/ypsm-college/08_Campus_Services.png",
+      "./Assets/ypsm-college/09_Faculty_and_Timetable.png"
+    ],
+    repoUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard"
+  },
+  {
+    id: "ypsm-hospital",
+    tabLabel: "YPSM Hospital",
+    title: "YPSM Hospital Analytics — End-to-End Healthcare Intelligence",
+    category: "Healthcare Analytics • Full-Stack BI",
+    subtitle: "18 tables · 565,257 rows · 53 DAX measures · 7-page BI",
+    description:
+      "Delivered an end-to-end hospital analytics workflow combining Python data auditing, a normalized MySQL database, Excel KPI workbooks, and a 7-page Power BI Command Centre covering clinical operations, billing/collections, patient experience, department proxy revenue, physician workload, and bed master inventory.",
+    details: [
+      "Audited 18 synthetic tables (565,257 rows) in Python with zero duplicate rows, 17/17 primary key passes, and 23/23 foreign key passes in MySQL.",
+      "Built 53 live-tested DAX measures and 38 model relationships (preserving 3 inactive paths via USERELATIONSHIP) across 7 pages: Executive Overview, Clinical Operations, Financial Performance, Patient Experience, Department Analytics, Doctor Performance, and Bed Management.",
+      "Preserved analytical integrity via Department Proxy Revenue (OPD + IPD estimated cost) and static 25-bed master inventory reporting without fabricated occupancy."
+    ],
+    tags: ["Python", "MySQL", "Excel", "Power BI", "DAX", "TMDL / PBIP"],
+    screenshots: [
+      "./Assets/ypsm-hospital/01_executive_overview.png",
+      "./Assets/ypsm-hospital/02_clinical_operations.png",
+      "./Assets/ypsm-hospital/03_financial_performance.png",
+      "./Assets/ypsm-hospital/04_patient_experience.png",
+      "./Assets/ypsm-hospital/05_department_analytics.png",
+      "./Assets/ypsm-hospital/06_doctor_performance.png",
+      "./Assets/ypsm-hospital/07_bed_management.png"
+    ],
+    repoUrl: "https://github.com/Priyansh9112004/YPSM-Hospital-Analytics"
   }
 ];

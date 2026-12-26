@@ -54,7 +54,14 @@ Currently, I am looking for opportunities as a:
 
 ---
 
-# 📊 Featured Projects
+# 📊 Featured Projects (8 End-to-End Analytics Projects)
+
+## 🏏 CRICKET 360 — End-to-End Cricket Analytics
+- Python · Pandas · Power BI · DAX · Data Engineering
+
+Built an automated Python analytics pipeline and 9-page Power BI dashboard across 22,000+ matches, 13,000+ players, and 11.5M+ ball-by-ball records.
+
+---
 
 ## 💳 Financial Fraud Detection & Risk Analytics
 - Excel
@@ -92,6 +99,20 @@ Developed a Power BI dashboard to analyze ride bookings, revenue, cancellations,
 ## 🏏 Rohit Sharma Career Statistics Dashboard
 
 Created an interactive sports analytics dashboard to visualize international cricket performance across all formats.
+
+---
+
+## 🎓 YPSM College — Student & Academic Intelligence Dashboard
+- Power BI · DAX · TMDL / PBIP · MySQL · Python · Excel · Deneb
+
+Built a 9-page medical-academic Power BI suite powered by a refactored 21-table star schema, 31 relationships, 61 verified DAX measures, and custom Deneb Vega-Lite telemetry charts on synthetic portfolio data.
+
+---
+
+## 🏥 YPSM Hospital Analytics — End-to-End Healthcare Intelligence
+- Python · MySQL · Excel · Power BI · DAX · TMDL / PBIP
+
+Engineered an end-to-end hospital analytics pipeline across 18 tables (565,257 synthetic rows), 23 MySQL foreign keys, 53 live-tested DAX measures, and a 7-page Power BI Command Centre.
 
 ---
 

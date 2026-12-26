@@ -3,56 +3,100 @@
  * CENTRALIZED PORTFOLIO PROJECTS CONFIGURATION
  * =============================================================================
  *
+ * Ordered newest-to-oldest based on verified project creation & repository history.
+ *
  * HOW TO ADD A NEW PROJECT IN THE FUTURE (2 STEPS):
  * 1. Add your project screenshot(s) into `./Assets/` (e.g., `./Assets/supply-chain-1.png`).
- * 2. Append ONE new object to the end of `window.PORTFOLIO_PROJECTS` below.
- *
- * The showcase automatically:
- * - Renders the new selector tab at the end (preserving existing project order).
- * - Switches the 3D central preview, title, description, highlights, tags, and links.
- * - Uses static preview for 1 screenshot, or an automatic looping 3D slideshow
- *   with Prev / Next / Pause-Play controls for 2+ screenshots.
- * - Handles missing optional fields (`subtitle`, `description`, `details`, `tags`,
- *   `repoUrl`, `liveUrl`) and broken image paths without breaking the layout.
+ * 2. Insert a new project object at the desired position in `window.PORTFOLIO_PROJECTS` below.
  *
  * SUPPORTED PROJECT FIELDS:
- * - id          (string, required, unique)  e.g. "supply-chain-bi"
- * - tabLabel    (string, optional)          Compact label for the bottom selector tab
- * - title       (string, required)          Full display heading
- * - category    (string, optional)          Domain eyebrow label
- * - subtitle    (string, optional)          Concise metrics summary line
- * - description (string, optional)          Short overview paragraph
- * - details     (string[], optional)        Optional key achievements / bullet list
- * - tags        (string[], optional)        Technology & tools chips
- * - screenshots (string[], required)        Array of 1 or more relative image paths
- * - repoUrl     (string, optional)          GitHub repository URL
- * - liveUrl     (string, optional)          Live dashboard / demo URL
- *
- * REALISTIC EXAMPLE ENTRY (copy, uncomment, and customize):
- * {
- *   id: "supply-chain-control-tower",
- *   tabLabel: "Supply Chain BI",
- *   title: "Supply Chain & Inventory Control Tower",
- *   category: "Operations Analytics",
- *   subtitle: "120K+ SKUs · Stockout alerts · Lead-time SLA",
- *   description: "Tracked warehouse inventory turnover, vendor OTIF delivery rates, and reorder thresholds across regional hubs.",
- *   details: [
- *     "Automated safety-stock calculations in SQL and Power Query.",
- *     "Built SKU-level stockout risk heatmaps in Power BI."
- *   ],
- *   tags: ["SQL", "Power BI", "DAX", "Excel"],
- *   screenshots: [
- *     "./Assets/supply-chain-overview.png",
- *     "./Assets/supply-chain-vendors.png"
- *   ],
- *   repoUrl: "https://github.com/Priyansh9112004/supply-chain-control-tower",
- *   liveUrl: "https://app.powerbi.com/links/example-id"
- * }
+ * - id             (string, required, unique)
+ * - tabLabel       (string, optional)
+ * - dateLabel      (string, optional)          Project date displayed cleanly on card metadata
+ * - title          (string, required)
+ * - category       (string, optional)
+ * - subtitle       (string, optional)
+ * - description    (string, optional)
+ * - details        (string[], optional)
+ * - aiWorkflow     (string, optional)          Supported AI assistance used in project workflow
+ * - verification   (string, optional)          Independent QA, SQL/DAX/data checks performed
+ * - repoPrivate    (boolean, optional)         Labels GitHub link cleanly when repository is private
+ * - repoAccessNote (string, optional)          Explains repository access & on-site preview availability
+ * - tags           (string[], optional)
+ * - screenshots    (string[], required)
+ * - repoUrl        (string, optional)
+ * - liveUrl        (string, optional)
  */
 window.PORTFOLIO_PROJECTS = [
   {
+    id: "ypsm-hospital",
+    tabLabel: "YPSM Hospital",
+    dateLabel: "Dec 2026",
+    title: "YPSM Hospital Analytics — End-to-End Healthcare Intelligence",
+    category: "Healthcare Analytics • Full-Stack BI",
+    subtitle: "18 tables · 565,257 rows · 53 verified DAX measures · 7 pages",
+    description:
+      "Built an end-to-end synthetic hospital analytics pipeline uniting Python data auditing and cleaning, a normalized 18-table MySQL database (23 foreign keys and 25 SQL queries), Excel KPI analysis workbooks, and a 7-page Power BI (PBIP/TMDL) Command Centre covering clinical operations, billing/collections, patient experience, department proxy revenue, doctor workload, and bed inventory.",
+    details: [
+      "Audited and repaired 18 synthetic CSV tables (565,257 rows) in Python with 0 duplicate rows, 17/17 primary key passes, and 23/23 foreign key passes enforced in MySQL.",
+      "Constructed 53 live-verified DAX measures (0 errors in VertiPaq evaluation) and 38 model relationships, keeping 3 ambiguous paths inactive and resolved via USERELATIONSHIP across 7 pages: Executive Overview, Clinical Operations, Financial Performance, Patient Experience, Department Analytics, Doctor Performance, and Bed Management.",
+      "Upheld analytical accuracy by reporting Department Proxy Revenue (OPD consultation + IPD estimated cost) and static 25-bed master capacity rather than attributing departmentless billing rows or inventing live occupancy."
+    ],
+    aiWorkflow:
+      "Used AI-assisted workflows via Antigravity to scaffold modular Python audit/ETL scripts, inspect 18-table MySQL schema DDL, and troubleshoot multi-path USERELATIONSHIP DAX patterns.",
+    verification:
+      "Independently verified row counts (565,257), PK/FK integrity in MySQL (17/17 PK, 23/23 FK), payment-to-bill reconciliation (90,000 invoices, 0 variance), live ADOMD execution of all 53 DAX measures, and visual inspection across all 7 exported screenshots.",
+    repoPrivate: true,
+    repoAccessNote:
+      "Private Repository — code and raw files stay private while the verified architecture and all 7 high-resolution dashboard pages are inspectable directly in this portfolio.",
+    tags: ["Python", "Pandas", "MySQL", "SQL", "Excel", "Power BI", "DAX", "TMDL / PBIP"],
+    screenshots: [
+      "./Assets/ypsm-hospital/01_executive_overview.png",
+      "./Assets/ypsm-hospital/02_clinical_operations.png",
+      "./Assets/ypsm-hospital/03_financial_performance.png",
+      "./Assets/ypsm-hospital/04_patient_experience.png",
+      "./Assets/ypsm-hospital/05_department_analytics.png",
+      "./Assets/ypsm-hospital/06_doctor_performance.png",
+      "./Assets/ypsm-hospital/07_bed_management.png"
+    ],
+    repoUrl: "https://github.com/Priyansh9112004/YPSM-Hospital-Analytics"
+  },
+  {
+    id: "ypsm-college",
+    tabLabel: "YPSM College",
+    dateLabel: "Dec 2026",
+    title: "YPSM College — Student & Academic Intelligence Dashboard",
+    category: "Academic Intelligence • Star-Schema BI",
+    subtitle: "9 pages · 61 verified DAX measures · 21 tables · Synthetic portfolio data",
+    description:
+      "Engineered a 9-page Power BI (PBIP/PBIR/TMDL) institutional analytics suite combining Python dataset auditing, cleaned Excel workbooks, MySQL staging tables, custom Deneb Vega-Lite telemetry charts, and a refactored 21-table star schema across attendance, examinations, admissions, fee collections, scholarships, campus services, and faculty scheduling.",
+    details: [
+      "Refactored a legacy semantic model into an unambiguous star schema (21 tables, 31 relationships including an official 2022–2026 Calendar dimension + 10 inactive paths, and 61 verified DAX measures) across 9 pages.",
+      "Tracked 320 synthetic students, 34,258 attendance logs (85.8% effective attendance), 2,368 exam results (88.6% pass rate), 450 admissions applications (54.7% conversion), 1,156 fee transactions, and 80 timetable slots.",
+      "Enforced strict reporting governance: kept fee collections strictly isolated from published annual fee schedules (zero cross-table arrears calculation), filtered scholarships to Approved status, and excluded Students15[religion] from all visuals."
+    ],
+    aiWorkflow:
+      "Applied Antigravity-assisted semantic auditing and PBIR/TMDL scripting to streamline 236 visual layouts, iterate Deneb Vega-Lite specs, and document star-schema refinements.",
+    verification:
+      "Independently validated all 61 DAX measures against live Power BI Desktop VertiPaq across 7 cross-filter test matrices (including USERELATIONSHIP + CROSSFILTER on faculty schedules), schema checks, and visual review of all 9 report pages.",
+    tags: ["Power BI", "DAX", "TMDL / PBIP", "Power Query", "SQL (MySQL)", "Python", "Excel", "Deneb"],
+    screenshots: [
+      "./Assets/ypsm-college/01_College_Overview.png",
+      "./Assets/ypsm-college/02_Student_Intelligence.png",
+      "./Assets/ypsm-college/03_Attendance_Analytics.png",
+      "./Assets/ypsm-college/04_Examination_Analytics.png",
+      "./Assets/ypsm-college/05_Admissions_Analytics.png",
+      "./Assets/ypsm-college/06_Finance_Analytics.png",
+      "./Assets/ypsm-college/07_Scholarships.png",
+      "./Assets/ypsm-college/08_Campus_Services.png",
+      "./Assets/ypsm-college/09_Faculty_and_Timetable.png"
+    ],
+    repoUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard"
+  },
+  {
     id: "cricket-360",
     tabLabel: "CRICKET 360",
+    dateLabel: "Sep 2026",
     title: "CRICKET 360 — End-to-End Cricket Analytics",
     category: "Sports Analytics • Data Engineering",
     subtitle: "22,000+ matches · 13,000+ players · 11.5M+ records",
@@ -82,6 +126,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "fraud-detection",
     tabLabel: "Financial Fraud / Risk Analytics",
+    dateLabel: "Jun 2026",
     title: "Financial Fraud Detection & Risk Analytics",
     category: "Finance Analytics",
     subtitle: "50,000+ transactions · Risk scoring · 3-page BI",
@@ -98,8 +143,28 @@ window.PORTFOLIO_PROJECTS = [
     liveUrl: "https://app.powerbi.com/links/F0ROzT_O5i?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   },
   {
+    id: "hr-analytics",
+    tabLabel: "HR Analytics",
+    dateLabel: "Jun 2026",
+    title: "HR Analytics Dashboard",
+    category: "People Analytics",
+    subtitle: "Attrition · Workforce trends · Job-role KPIs",
+    description:
+      "Built an interactive dashboard to analyze employee attrition, workforce distribution, departmental trends, job roles, and employee demographics.",
+    details: [
+      "Created attrition and workforce KPIs.",
+      "Analyzed department and job-role patterns.",
+      "Designed management-ready visual reports."
+    ],
+    tags: ["Power BI", "Power Query", "Excel"],
+    screenshots: ["./Assets/HR.png"],
+    repoUrl: "https://github.com/Priyansh9112004/HR-Analytics-Dashboard",
+    liveUrl: "https://app.powerbi.com/links/6czq0Pu778?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
+  },
+  {
     id: "ecommerce-sales",
     tabLabel: "Sales Dashboard",
+    dateLabel: "Jun 2026",
     title: "E-Commerce Recommendation & Sales Analysis",
     category: "Sales & Customer Analytics",
     subtitle: "7,800+ records · RFM · Apriori market-basket",
@@ -120,26 +185,9 @@ window.PORTFOLIO_PROJECTS = [
     liveUrl: "https://app.powerbi.com/links/g_q9DTRXTU?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   },
   {
-    id: "hr-analytics",
-    tabLabel: "HR Analytics",
-    title: "HR Analytics Dashboard",
-    category: "People Analytics",
-    subtitle: "Attrition · Workforce trends · Job-role KPIs",
-    description:
-      "Built an interactive dashboard to analyze employee attrition, workforce distribution, departmental trends, job roles, and employee demographics.",
-    details: [
-      "Created attrition and workforce KPIs.",
-      "Analyzed department and job-role patterns.",
-      "Designed management-ready visual reports."
-    ],
-    tags: ["Power BI", "Excel"],
-    screenshots: ["./Assets/HR.png"],
-    repoUrl: "https://github.com/Priyansh9112004/HR-Analytics-Dashboard",
-    liveUrl: "https://app.powerbi.com/links/6czq0Pu778?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
-  },
-  {
     id: "ola-rides",
     tabLabel: "OLA Analytics",
+    dateLabel: "Jun 2026",
     title: "Ola Ride Performance Dashboard",
     category: "Mobility Analytics",
     subtitle: "Bookings · Revenue · Cancellations · Vehicle KPIs",
@@ -150,7 +198,7 @@ window.PORTFOLIO_PROJECTS = [
       "Compared revenue across vehicle categories.",
       "Built filters for operational performance analysis."
     ],
-    tags: ["Power BI", "Excel"],
+    tags: ["Power BI", "Power Query", "Excel"],
     screenshots: [
       "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/OLA%20overall.png",
       "https://raw.githubusercontent.com/Priyansh9112004/ola-sales-performance-dashboard/main/OLA%20Revenue.png",
@@ -165,6 +213,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "rohit-sharma",
     tabLabel: "Rohit Sharma Career Stats",
+    dateLabel: "Jun 2026",
     title: "Rohit Sharma Career Statistics Dashboard",
     category: "Sports Analytics",
     subtitle: "Test · ODI · T20I career milestones & trends",
@@ -175,61 +224,9 @@ window.PORTFOLIO_PROJECTS = [
       "Visualized yearly scoring and milestone trends.",
       "Created clear format-level performance summaries."
     ],
-    tags: ["Power BI", "Excel", "Data Visualization"],
+    tags: ["Power BI", "Power Query", "Excel", "Data Visualization"],
     screenshots: ["./Assets/RS.png"],
     repoUrl: "https://github.com/Priyansh9112004/rohit-sharma-career-analysis-dashboard",
     liveUrl: "https://app.powerbi.com/links/UJBdZJVT5d?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
-  },
-  {
-    id: "ypsm-college",
-    tabLabel: "YPSM College",
-    title: "YPSM College — Student & Academic Intelligence Dashboard",
-    category: "Academic Intelligence • Star-Schema BI",
-    subtitle: "9 pages · 61 DAX measures · 21 tables · Synthetic portfolio data",
-    description:
-      "Designed a 9-page interactive Power BI (PBIP/TMDL) academic intelligence suite integrating Python, MySQL, Excel, and Deneb Vega-Lite visuals across student cohorts, clinical attendance, examinations, admissions, fee collections, scholarships, campus services, and faculty scheduling.",
-    details: [
-      "Refactored the semantic model into a governed star schema with 21 tables, 31 relationships (Calendar + USERELATIONSHIP paths), and 61 verified DAX measures.",
-      "Built a 9-page dashboard tracking 320 students, 34,258 attendance logs (85.8% effective rate), 88.6% exam pass share, 54.7% admissions conversion, and 80 weekly timetable slots.",
-      "Enforced strict analytics governance: isolated fee collections from published schedules, filtered scholarships by approval status, and excluded sensitive demographic attributes."
-    ],
-    tags: ["Power BI", "DAX", "TMDL / PBIP", "SQL (MySQL)", "Python", "Excel", "Deneb"],
-    screenshots: [
-      "./Assets/ypsm-college/01_College_Overview.png",
-      "./Assets/ypsm-college/02_Student_Intelligence.png",
-      "./Assets/ypsm-college/03_Attendance_Analytics.png",
-      "./Assets/ypsm-college/04_Examination_Analytics.png",
-      "./Assets/ypsm-college/05_Admissions_Analytics.png",
-      "./Assets/ypsm-college/06_Finance_Analytics.png",
-      "./Assets/ypsm-college/07_Scholarships.png",
-      "./Assets/ypsm-college/08_Campus_Services.png",
-      "./Assets/ypsm-college/09_Faculty_and_Timetable.png"
-    ],
-    repoUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard"
-  },
-  {
-    id: "ypsm-hospital",
-    tabLabel: "YPSM Hospital",
-    title: "YPSM Hospital Analytics — End-to-End Healthcare Intelligence",
-    category: "Healthcare Analytics • Full-Stack BI",
-    subtitle: "18 tables · 565,257 rows · 53 DAX measures · 7-page BI",
-    description:
-      "Delivered an end-to-end hospital analytics workflow combining Python data auditing, a normalized MySQL database, Excel KPI workbooks, and a 7-page Power BI Command Centre covering clinical operations, billing/collections, patient experience, department proxy revenue, physician workload, and bed master inventory.",
-    details: [
-      "Audited 18 synthetic tables (565,257 rows) in Python with zero duplicate rows, 17/17 primary key passes, and 23/23 foreign key passes in MySQL.",
-      "Built 53 live-tested DAX measures and 38 model relationships (preserving 3 inactive paths via USERELATIONSHIP) across 7 pages: Executive Overview, Clinical Operations, Financial Performance, Patient Experience, Department Analytics, Doctor Performance, and Bed Management.",
-      "Preserved analytical integrity via Department Proxy Revenue (OPD + IPD estimated cost) and static 25-bed master inventory reporting without fabricated occupancy."
-    ],
-    tags: ["Python", "MySQL", "Excel", "Power BI", "DAX", "TMDL / PBIP"],
-    screenshots: [
-      "./Assets/ypsm-hospital/01_executive_overview.png",
-      "./Assets/ypsm-hospital/02_clinical_operations.png",
-      "./Assets/ypsm-hospital/03_financial_performance.png",
-      "./Assets/ypsm-hospital/04_patient_experience.png",
-      "./Assets/ypsm-hospital/05_department_analytics.png",
-      "./Assets/ypsm-hospital/06_doctor_performance.png",
-      "./Assets/ypsm-hospital/07_bed_management.png"
-    ],
-    repoUrl: "https://github.com/Priyansh9112004/YPSM-Hospital-Analytics"
   }
 ];

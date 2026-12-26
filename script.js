@@ -80,11 +80,16 @@
         return {
           id: uniqueId,
           tabLabel,
+          dateLabel: typeof item.dateLabel === "string" ? item.dateLabel.trim() : "",
           title,
           category: typeof item.category === "string" && item.category.trim() ? item.category.trim() : "Analytics Project",
           subtitle: typeof item.subtitle === "string" ? item.subtitle.trim() : "",
           description: typeof item.description === "string" ? item.description.trim() : "",
           details,
+          aiWorkflow: typeof item.aiWorkflow === "string" ? item.aiWorkflow.trim() : "",
+          verification: typeof item.verification === "string" ? item.verification.trim() : "",
+          repoPrivate: Boolean(item.repoPrivate),
+          repoAccessNote: typeof item.repoAccessNote === "string" ? item.repoAccessNote.trim() : "",
           tags,
           screenshots,
           thumbs: screenshots,
@@ -627,10 +632,17 @@
     const tabsContainer = document.getElementById("projectSelectorTabs");
     const infoCard = document.getElementById("activeProjectCard");
     const catEl = document.getElementById("activeProjectCategory");
+    const dateEl = document.getElementById("activeProjectDate");
     const subEl = document.getElementById("activeProjectSubtitle");
     const titleEl = document.getElementById("activeProjectTitle");
     const descEl = document.getElementById("activeProjectDesc");
     const pointsEl = document.getElementById("activeProjectPoints");
+    const wfEl = document.getElementById("activeProjectWorkflow");
+    const aiWrapEl = document.getElementById("activeProjectAiWrap");
+    const aiTextEl = document.getElementById("activeProjectAiText");
+    const verifyWrapEl = document.getElementById("activeProjectVerifyWrap");
+    const verifyTextEl = document.getElementById("activeProjectVerifyText");
+    const accessNoteEl = document.getElementById("activeProjectAccessNote");
     const tagsEl = document.getElementById("activeProjectTags");
     const linksEl = document.getElementById("activeProjectLinks");
 
@@ -878,6 +890,10 @@
       if (catEl) {
         catEl.textContent = `${formatTwo(activeProjIdx + 1)} // ${proj.category}`;
       }
+      if (dateEl) {
+        dateEl.hidden = !proj.dateLabel;
+        dateEl.textContent = proj.dateLabel;
+      }
       if (subEl) {
         subEl.hidden = !proj.subtitle;
         subEl.textContent = proj.subtitle;
@@ -903,6 +919,21 @@
         }
       }
 
+      if (wfEl && aiWrapEl && aiTextEl && verifyWrapEl && verifyTextEl) {
+        const hasAi = Boolean(proj.aiWorkflow);
+        const hasVer = Boolean(proj.verification);
+        aiTextEl.textContent = proj.aiWorkflow;
+        aiWrapEl.hidden = !hasAi;
+        verifyTextEl.textContent = proj.verification;
+        verifyWrapEl.hidden = !hasVer;
+        wfEl.hidden = !(hasAi || hasVer);
+      }
+
+      if (accessNoteEl) {
+        accessNoteEl.hidden = !proj.repoAccessNote;
+        accessNoteEl.textContent = proj.repoAccessNote;
+      }
+
       if (tagsEl) {
         tagsEl.innerHTML = "";
         if (proj.tags.length) {
@@ -925,8 +956,11 @@
           gh.href = proj.repoUrl;
           gh.target = "_blank";
           gh.rel = "noopener noreferrer";
-          gh.className = "glass-chip";
-          gh.textContent = "View GitHub ↗";
+          gh.className = proj.repoPrivate ? "glass-chip is-private-repo" : "glass-chip";
+          gh.textContent = proj.repoPrivate ? "GitHub (Private Repo) ↗" : "View GitHub ↗";
+          if (proj.repoPrivate) {
+            gh.title = "Private repository — architecture & dashboard previews are inspectable directly above";
+          }
           linksEl.appendChild(gh);
         }
         if (proj.liveUrl) {
@@ -1636,6 +1670,7 @@
   const modalTags = document.getElementById("modalTags");
   const modalGithub = document.getElementById("modalGithub");
   const modalLive = document.getElementById("modalLive");
+  const modalAccessNote = document.getElementById("modalAccessNote");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
   const modalPrevProj = document.getElementById("modalPrevProj");
   const modalNextProj = document.getElementById("modalNextProj");
@@ -1671,6 +1706,10 @@
       modalDesc.hidden = !p.description;
       modalDesc.textContent = p.description;
     }
+    if (modalAccessNote) {
+      modalAccessNote.hidden = !p.repoAccessNote;
+      modalAccessNote.textContent = p.repoAccessNote || "";
+    }
     if (modalTags) {
       modalTags.innerHTML = "";
       p.tags.forEach((t) => {
@@ -1682,6 +1721,7 @@
     if (modalGithub) {
       modalGithub.hidden = !p.repoUrl;
       modalGithub.href = p.repoUrl || "#";
+      modalGithub.textContent = p.repoPrivate ? "GitHub (Private Repo) ↗" : "View GitHub ↗";
     }
     if (modalLive) {
       modalLive.hidden = !p.liveUrl;
@@ -1969,6 +2009,237 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
         window.location.href = `mailto:${email}`;
       }
     });
+  }
+
+  /* =========================================================
+   * 8B. AI-ASSISTED ANALYTICS WORKFLOW INTERACTIVE CONSOLE
+   * ======================================================= */
+  const AI_WORKFLOW_STAGES = [
+    {
+      key: "understand",
+      letter: "A",
+      eyebrow: "STAGE A // INITIAL DISCOVERY",
+      title: "Data Understanding & Schema Exploration",
+      summary:
+        "Mapping unfamiliar multi-table datasets, reviewing data dictionaries and cardinality, and defining meaningful KPIs before transformation begins.",
+      bullets: [
+        "Inspecting unfamiliar dataset exports and table schemas across multi-sheet and multi-CSV systems.",
+        "Exploring data dictionaries, candidate primary/foreign keys, and grain compatibility between facts.",
+        "Identifying practical business questions and KPI definitions supported cleanly by actual columns."
+      ],
+      aiRole:
+        "Accelerates schema summarization, highlights potential join paths across complex CSV inventories, and frames initial analytical questions for validation.",
+      humanCheck:
+        "I inspect actual column values, reject incompatible table links (e.g., hospital billing vs departments, or college fee schedules vs collections), and document dataset boundaries upfront.",
+      codeLabel: "VERIFICATION SNIPPET // DATA DICTIONARY & KEY INVENTORY",
+      code: `<span class="cm"># Audit 18 raw CSV tables (565,257 rows) before database loading</span>
+<span class="kw">for</span> table_name, df <span class="kw">in</span> tables.items():
+    dupes = df.duplicated().sum()
+    nulls = df.isna().sum().to_dict()
+    <span class="kw">assert</span> dupes == <span class="num">0</span>, f<span class="str">"{table_name}: unexpected duplicates"</span>`
+    },
+    {
+      key: "python",
+      letter: "B",
+      eyebrow: "STAGE B // PYTHON & PANDAS PREP",
+      title: "Python Data Preparation & Quality Checks",
+      summary:
+        "Developing reproducible Pandas workflows for data cleaning, future-date anomaly checks, key uniqueness audits, and transformation validation.",
+      bullets: [
+        "AI-assisted Python script scaffolding and debugging for CSV inventory and cleaning automation.",
+        "Pandas-based data cleaning, date standardization, and duplicate or anomaly logging.",
+        "Automated primary key, null, and data-type validation scripts run cleanly on raw copies.",
+        "Reproducible pipelines keeping original source workbooks and raw files strictly untouched."
+      ],
+      aiRole:
+        "Helps draft modular Python profiling loops, edge-case checks, and clean Pandas transformation templates faster.",
+      humanCheck:
+        "Every cleaning script writes explicit audit logs (01_file_inventory.csv, 05_primary_key_audit.csv, date_correction_log.csv) that I review line by line before moving to SQL.",
+      codeLabel: "VERIFICATION SNIPPET // PANDAS AUDIT ASSERTIONS",
+      code: `<span class="cm"># Verify PK uniqueness and clean anomalies without altering raw files</span>
+pk_nulls = df[pk_col].isna().sum()
+pk_dupes = df[pk_col].duplicated().sum()
+<span class="kw">assert</span> pk_nulls == <span class="num">0</span> <span class="kw">and</span> pk_dupes == <span class="num">0</span>, f<span class="str">"{table}: PK integrity failed"</span>
+df.to_csv(clean_dir / f<span class="str">"{table}.csv"</span>, index=<span class="kw">False</span>, encoding=<span class="str">"utf-8-sig"</span>)`
+    },
+    {
+      key: "sql",
+      letter: "C",
+      eyebrow: "STAGE C // SQL & RELATIONAL MODELING",
+      title: "SQL & Database Analysis",
+      summary:
+        "Building normalized MySQL schemas, enforcing foreign-key integrity, and writing validated multi-table joins, aggregations, and analytical queries.",
+      bullets: [
+        "SQL query drafting and debugging across MySQL schemas (23 FK constraints in YPSM Hospital).",
+        "Multi-table joins, CTEs, subqueries, and grouped aggregations tailored to reporting grain.",
+        "Inspecting parent-child cardinality to prevent fan-out joins or silent row inflation.",
+        "Cross-checking MySQL query totals directly against audited CSV and Excel baselines."
+      ],
+      aiRole:
+        "Assists in structuring DDL foreign-key scripts and drafting complex join or window-function query variants during exploration.",
+      humanCheck:
+        "I verify 23/23 foreign keys pass without orphan rows, reconcile post-import row counts across all 18 MySQL tables (565,257 rows), and validate query totals against raw data.",
+      codeLabel: "VERIFICATION SNIPPET // MYSQL REFERENTIAL CHECK",
+      code: `<span class="kw">SELECT</span> <span class="str">'Payments -> Billing'</span> <span class="kw">AS</span> fk_check,
+       <span class="fn">COUNT</span>(*) <span class="kw">AS</span> orphan_rows
+<span class="kw">FROM</span> payments p
+<span class="kw">LEFT JOIN</span> billing b <span class="kw">ON</span> p.bill_id = b.bill_id
+<span class="kw">WHERE</span> b.bill_id <span class="kw">IS NULL</span>;  <span class="cm">-- Must evaluate to 0 orphans</span>`
+    },
+    {
+      key: "powerbi",
+      letter: "D",
+      eyebrow: "STAGE D // POWER BI & TMDL MODELING",
+      title: "Power BI, Star Schemas & DAX Engineering",
+      summary:
+        "Architecting clean star schemas in PBIP/TMDL, writing unambiguous DAX measures with role-playing dates, and designing executive multi-page interfaces.",
+      bullets: [
+        "Assistance authoring and debugging DAX measures, filter modifiers, and USERELATIONSHIP logic.",
+        "Replacing bidirectional 1:1 ambiguity with disciplined single-direction 1:* star schemas.",
+        "Designing legible report architecture, clear KPI hierarchy, and uncluttered slicer flows.",
+        "Disclosing model rules directly in visual subtitles so stakeholders interpret KPIs accurately."
+      ],
+      aiRole:
+        "Speeds up PBIR/TMDL inspection, DAX syntax exploration, and structured Vega-Lite (Deneb) chart layout drafting.",
+      humanCheck:
+        "All DAX measures (53 in Hospital, 61 in College) are executed against the live Power BI VertiPaq engine (0 errors) and checked across department, date, and period slicers.",
+      codeLabel: "VERIFICATION SNIPPET // UNAMBIGUOUS USERELATIONSHIP DAX",
+      code: `<span class="cm">// Explicit role-playing path prevents bi-directional ambiguity</span>
+Faculty Scheduled Periods =
+<span class="fn">CALCULATE</span>(
+    [Scheduled Timetable Periods],
+    <span class="fn">USERELATIONSHIP</span>(Timetable9[faculty_id], Faculty17[faculty_id]),
+    <span class="fn">CROSSFILTER</span>(Faculty17[department_id], Departments16[department_id], <span class="kw">None</span>)
+)`
+    },
+    {
+      key: "insights",
+      letter: "E",
+      eyebrow: "STAGE E // INSIGHT SYNTHESIS",
+      title: "Business Insights & Clear Storytelling",
+      summary:
+        "Translating verified SQL and Power BI patterns into plain business language, clear documentation, and honest metric interpretation.",
+      bullets: [
+        "Identifying meaningful operational, financial, and engagement patterns without overstating findings.",
+        "Explaining metrics clearly for decision-makers (such as Department Proxy Revenue or Conversion Share).",
+        "Preparing structured documentation, limitation disclosures, and project READMEs.",
+        "Double-checking every written conclusion to verify direct support from queried dataset totals."
+      ],
+      aiRole:
+        "Helps organize analytical summaries, tighten technical writing, and check clarity across multi-page project documentation.",
+      humanCheck:
+        "Zero invented savings, client outcomes, or synthetic occupancy assumptions: every KPI published in dashboards or portfolios traces back to verified live numbers.",
+      codeLabel: "GOVERNANCE RULE // HONEST CAPACITY & FINANCIAL BOUNDARIES",
+      code: `<span class="cm">/* YPSM Hospital: Billing has no department_id; Bed_Management is 25 static rows */</span>
+<span class="cm">/* -> Report Department Proxy Revenue (OPD + IPD Est.), never attributed bills */</span>
+<span class="cm">/* -> Present 25 static master beds cleanly without fabricated live occupancy   */</span>`
+    },
+    {
+      key: "qa",
+      letter: "F",
+      eyebrow: "STAGE F // FINAL VERIFICATION GATE",
+      title: "Quality Assurance — Trust Nothing Unchecked",
+      summary:
+        "Treating every AI-assisted script, query, or measure as a draft until independently audited against source files and live engine outputs.",
+      bullets: [
+        "Validating AI-assisted Python scripts, SQL joins, and DAX formulas before trusting results.",
+        "Checking row counts, null percentages, duplicate keys, and numeric data types at every boundary.",
+        "Reconciling SQL and Excel outputs against raw source extracts to confirm zero silent drift.",
+        "Inspecting Power BI relationships, visual labels, responsive layouts, and filter behavior live."
+      ],
+      aiRole:
+        "Supports checklist generation and automated test harnesses so verification runs systematically across files, visuals, and viewports.",
+      humanCheck:
+        "Never assume AI output is correct: every schema fix, measure value, and exported dashboard screenshot is inspected directly before shipping.",
+      codeLabel: "FINAL GATE // AUTOMATED LIVE MODEL & RECONCILIATION CHECK",
+      code: `<span class="cm">// Live Power BI VertiPaq Verification Results:</span>
+<span class="cm">// YPSM Hospital: 18 tables | 38 rels (3 inactive) | 53/53 DAX PASS (0 errors)</span>
+<span class="cm">// YPSM College:  21 tables | 31 rels (10 inactive)| 61/61 DAX PASS (0 errors)</span>
+<span class="cm">// Bill-to-Payment Variance: 90,000 invoices checked = 0 variance</span>`
+    }
+  ];
+
+  function initAiWorkflowSection() {
+    const shell = document.getElementById("aiWorkflowShell");
+    const tabList = document.getElementById("aiWorkflowTabs");
+    if (!shell || !tabList) return;
+
+    const tabs = Array.from(tabList.querySelectorAll(".wf-stage-btn"));
+    const counterEl = document.getElementById("wfStepCounter");
+    const eyebrowEl = document.getElementById("wfStageEyebrow");
+    const titleEl = document.getElementById("wfStageTitle");
+    const summaryEl = document.getElementById("wfStageSummary");
+    const bulletsEl = document.getElementById("wfStageBullets");
+    const aiEl = document.getElementById("wfAiRole");
+    const humanEl = document.getElementById("wfHumanCheck");
+    const codeLabelEl = document.getElementById("wfCodeLabel");
+    const codeEl = document.getElementById("wfCodeOutput");
+    const panelEl = document.getElementById("wfDetailPanel");
+    const prevBtn = document.getElementById("wfPrevBtn");
+    const nextBtn = document.getElementById("wfNextBtn");
+
+    let activeIdx = 0;
+
+    function selectWorkflowStage(idx, moveFocus) {
+      const safeIdx = ((idx % AI_WORKFLOW_STAGES.length) + AI_WORKFLOW_STAGES.length) % AI_WORKFLOW_STAGES.length;
+      activeIdx = safeIdx;
+      const stage = AI_WORKFLOW_STAGES[safeIdx];
+
+      tabs.forEach((btn, i) => {
+        const isCurrent = i === safeIdx;
+        btn.classList.toggle("is-active", isCurrent);
+        btn.setAttribute("aria-selected", String(isCurrent));
+        btn.tabIndex = isCurrent ? 0 : -1;
+      });
+
+      if (moveFocus && tabs[safeIdx]) {
+        tabs[safeIdx].focus({ preventScroll: true });
+      }
+
+      if (panelEl && !prefersReduced) {
+        panelEl.classList.add("is-swapping");
+        requestAnimationFrame(() => {
+          setTimeout(() => panelEl.classList.remove("is-swapping"), 180);
+        });
+      }
+
+      if (counterEl) counterEl.textContent = `${stage.letter} · ${String(safeIdx + 1).padStart(2, "0")} / ${String(AI_WORKFLOW_STAGES.length).padStart(2, "0")}`;
+      if (eyebrowEl) eyebrowEl.textContent = stage.eyebrow;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (summaryEl) summaryEl.textContent = stage.summary;
+      if (aiEl) aiEl.textContent = stage.aiRole;
+      if (humanEl) humanEl.textContent = stage.humanCheck;
+      if (codeLabelEl) codeLabelEl.textContent = stage.codeLabel;
+      if (codeEl) codeEl.querySelector("code").innerHTML = stage.code;
+
+      if (bulletsEl) {
+        bulletsEl.innerHTML = "";
+        stage.bullets.forEach((pt) => {
+          const li = document.createElement("li");
+          li.textContent = pt;
+          bulletsEl.appendChild(li);
+        });
+      }
+    }
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => selectWorkflowStage(idx, false));
+    });
+
+    tabList.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        selectWorkflowStage(activeIdx + 1, true);
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        selectWorkflowStage(activeIdx - 1, true);
+      }
+    });
+
+    if (prevBtn) prevBtn.addEventListener("click", () => selectWorkflowStage(activeIdx - 1, false));
+    if (nextBtn) nextBtn.addEventListener("click", () => selectWorkflowStage(activeIdx + 1, false));
+
+    selectWorkflowStage(0, false);
   }
 
   /* =========================================================
@@ -2437,16 +2708,17 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
       autoRefreshEvents: "visibilitychange,DOMContentLoaded,load"
     });
 
-    /* Scroll-linked 3D Camera Path flying between portfolio data zones */
+    /* Scroll-linked 3D Camera Path flying cleanly in updated page section order */
     const sceneStops = [
-      { id: "#about", cam: { x: -1.4, y: -2.6, z: 13.5, lookX: 0, lookY: -2.2, lookZ: -2 } },
-      { id: "#skills", cam: { x: 1.6, y: -4.2, z: 12.8, lookX: 0, lookY: -4.2, lookZ: -5 } },
-      { id: "#sql", cam: { x: -3.2, y: -5.4, z: 6.5, lookX: -5.2, lookY: -5.5, lookZ: -10 } },
-      { id: "#excel", cam: { x: 2.8, y: -10.2, z: 4.5, lookX: 5.2, lookY: -10.5, lookZ: -12 } },
+      { id: "#projects", cam: { x: 0, y: -3.5, z: 14.5, lookX: 0, lookY: -3.5, lookZ: -4 } },
+      { id: "#skills", cam: { x: 1.6, y: -5.2, z: 12.8, lookX: 0, lookY: -5.2, lookZ: -5 } },
+      { id: "#ai-workflow", cam: { x: -1.8, y: -7.2, z: 11.4, lookX: 0, lookY: -7.2, lookZ: -6 } },
+      { id: "#sql", cam: { x: -3.2, y: -8.8, z: 6.5, lookX: -5.2, lookY: -5.5, lookZ: -10 } },
+      { id: "#excel", cam: { x: 2.8, y: -11.4, z: 4.5, lookX: 5.2, lookY: -10.5, lookZ: -12 } },
       { id: "#powerbi", cam: { x: -2.8, y: -15.4, z: 5.2, lookX: -5.0, lookY: -15.8, lookZ: -10 } },
       { id: "#python", cam: { x: 2.6, y: -21.4, z: 4.8, lookX: 5.0, lookY: -21.8, lookZ: -11 } },
-      { id: "#projects", cam: { x: 0, y: -12.0, z: 15.0, lookX: 0, lookY: -12.0, lookZ: -8 } },
-      { id: "#experience", cam: { x: -1.2, y: -7.5, z: 13.5, lookX: 0, lookY: -8.0, lookZ: -6 } },
+      { id: "#experience", cam: { x: -1.2, y: -10.5, z: 13.5, lookX: 0, lookY: -10.5, lookZ: -6 } },
+      { id: "#about", cam: { x: -1.4, y: -2.8, z: 13.5, lookX: 0, lookY: -2.4, lookZ: -2 } },
       { id: "#contact", cam: { x: 0, y: 0.5, z: 18.0, lookX: 0, lookY: 0, lookZ: 0 } }
     ];
 
@@ -2516,6 +2788,7 @@ rfm = orders.groupby(<span class="str">"customer_id"</span>).agg(
   }
 
   initStatsSection();
+  initAiWorkflowSection();
   initHangingPhoto();
 
   let threeRefs = null;

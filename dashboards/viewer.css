@@ -306,6 +306,8 @@ button:disabled {
 }
 
 .viewer-stage-wrap {
+  min-width: 0;
+  max-width: 100%;
   border-radius: 22px;
   overflow: hidden;
   display: flex;
@@ -346,6 +348,8 @@ button:disabled {
 .embed-iframe-shell {
   position: relative;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   aspect-ratio: 16 / 9;
   min-height: 460px;
   background: #060205;
@@ -358,11 +362,50 @@ button:disabled {
 }
 
 .embed-iframe-shell iframe {
-  position: absolute;
-  inset: 0;
+  display: block;
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.embed-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(255, 42, 95, 0.12), rgba(6, 2, 5, 0.96));
+}
+
+.embed-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 133, 179, 0.25);
+  border-top-color: var(--primary);
+  animation: pbiSpin 0.85s linear infinite;
+}
+
+.embed-loader-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.embed-loader-sub {
+  font: 500 11.5px var(--font-mono);
+  color: var(--muted);
+}
+
+@keyframes pbiSpin {
+  to { transform: rotate(360deg); }
 }
 
 .embed-fallback-panel {
@@ -519,6 +562,11 @@ button:disabled {
   .fallback-facts {
     grid-template-columns: minmax(0, 1fr);
   }
+  .embed-iframe-shell {
+    aspect-ratio: auto;
+    height: 520px;
+    min-height: 420px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -535,7 +583,9 @@ button:disabled {
     display: none;
   }
   .embed-iframe-shell {
-    min-height: 260px;
+    aspect-ratio: auto;
+    height: 420px;
+    min-height: 360px;
   }
   .embed-fallback-panel {
     padding: 22px 16px;

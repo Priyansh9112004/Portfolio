@@ -101,10 +101,10 @@ window.PORTFOLIO_PROJECTS = [
       "./Assets/ypsm-college/08_Campus_Services.png",
       "./Assets/ypsm-college/09_Faculty_and_Timetable.png"
     ],
-    pbixUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard/archive/refs/heads/main.zip",
-    pbixLabel: "Power BI Project (.pbip) ↓",
+    pbixUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard/releases/download/v1.0-pbix/YPSM_College_Intelligence.pbix",
+    pbixLabel: "Power BI File (.pbix) ↓",
     pbixTitle:
-      "Download finalized 9-page PBIP / TMDL Power BI Project ZIP (no standalone .pbix exported to keep raw synthetic student cache excluded)",
+      "Download sanitized 9-page YPSM_College_Intelligence.pbix (5.23 MB, synthetic demo data; religion & DOB excluded, original PBIP untouched)",
     embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard"
   },
@@ -137,7 +137,7 @@ window.PORTFOLIO_PROJECTS = [
     pbixUrl: "https://github.com/Priyansh9112004/CRICKET-360/releases/download/v1.0-pbix/CRICKET_360.pbix",
     pbixLabel: "Power BI File (.pbix) ↓",
     pbixTitle: "Download CRICKET_360.pbix (271.74 MB, 9 pages, GitHub Release v1.0-pbix)",
-    embedUrl: "",
+    embedUrl: "https://app.powerbi.com/view?r=eyJrIjoiZmEzY2E5YjAtOTBkNy00ODY5LWI5OTMtY2M4OWI0NWQ0MDdmIiwidCI6IjI4NjRmOWVhLTBjN2ItNDJkZC05OTYzLWViZWExODY0YTQ0ZCJ9",
     repoUrl: "https://github.com/Priyansh9112004/CRICKET-360",
     liveUrl:
       "https://app.powerbi.com/links/blC_2mVsZQ?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare&bookmarkGuid=9c1eec19-64aa-481c-a6de-88965ba7e0e2"
@@ -161,7 +161,7 @@ window.PORTFOLIO_PROJECTS = [
     pbixUrl: "https://github.com/Priyansh9112004/Financial-Fraud-Detection-Risk-Analytics/raw/main/Financial%20fraud%20detection.pbix",
     pbixLabel: "Power BI File (.pbix) ↓",
     pbixTitle: "Download Financial fraud detection.pbix (7.20 MB)",
-    embedUrl: "",
+    embedUrl: "https://app.powerbi.com/view?r=eyJrIjoiZTJjNDgzYTgtODdjMS00MTFkLWE4ZTMtMmJhMWVhOGY3MTRmIiwidCI6IjI4NjRmOWVhLTBjN2ItNDJkZC05OTYzLWViZWExODY0YTQ0ZCJ9",
     repoUrl: "https://github.com/Priyansh9112004/Financial-Fraud-Detection-Risk-Analytics",
     liveUrl: "https://app.powerbi.com/links/F0ROzT_O5i?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   },
@@ -211,7 +211,7 @@ window.PORTFOLIO_PROJECTS = [
     pbixUrl: "https://github.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis/releases/download/v1.0-pbix/E_Commerce_Sales_Dashboard.pbix",
     pbixLabel: "Power BI File (.pbix) ↓",
     pbixTitle: "Download E_Commerce_Sales_Dashboard.pbix (4.16 MB, 3 pages, GitHub Release v1.0-pbix)",
-    embedUrl: "",
+    embedUrl: "https://app.powerbi.com/view?r=eyJrIjoiNGUwMjdlZTAtMjg0NS00NzQxLTg1ZDUtYWRjNTQyNjA3NTQ3IiwidCI6IjI4NjRmOWVhLTBjN2ItNDJkZC05OTYzLWViZWExODY0YTQ0ZCJ9",
     repoUrl: "https://github.com/Priyansh9112004/E-Commerce-Recommendation-Sales-Analysis",
     liveUrl: "https://app.powerbi.com/links/g_q9DTRXTU?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   },
@@ -240,7 +240,7 @@ window.PORTFOLIO_PROJECTS = [
     pbixUrl: "https://github.com/Priyansh9112004/ola-sales-performance-dashboard/releases/download/v1.0-pbix/OLA_Sales_Performance_Dashboard.pbix",
     pbixLabel: "Power BI File (.pbix) ↓",
     pbixTitle: "Download OLA_Sales_Performance_Dashboard.pbix (4.89 MB, 5 pages, GitHub Release v1.0-pbix)",
-    embedUrl: "",
+    embedUrl: "https://app.powerbi.com/view?r=eyJrIjoiN2Q1M2ExMjUtODNiNy00Y2MyLTliYTItMTBiN2JiMzg1Zjc2IiwidCI6IjI4NjRmOWVhLTBjN2ItNDJkZC05OTYzLWViZWExODY0YTQ0ZCJ9",
     repoUrl: "https://github.com/Priyansh9112004/ola-sales-performance-dashboard",
     liveUrl:
       "https://app.powerbi.com/links/k4mMMzrhPT?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare&bookmarkGuid=272a5b8f-41e4-4774-b90e-0eb16a6d41c9"
@@ -264,7 +264,7 @@ window.PORTFOLIO_PROJECTS = [
     pbixUrl: "https://github.com/Priyansh9112004/rohit-sharma-career-analysis-dashboard/releases/download/v1.0-pbix/Rohit_Sharma_Career_Stats.pbix",
     pbixLabel: "Power BI File (.pbix) ↓",
     pbixTitle: "Download Rohit_Sharma_Career_Stats.pbix (0.05 MB, GitHub Release v1.0-pbix)",
-    embedUrl: "",
+    embedUrl: "https://app.powerbi.com/view?r=eyJrIjoiMWFiMDRkMDktMTgzMS00YjlkLWI0ODktN2I4OGJiNDdlYWEyIiwidCI6IjI4NjRmOWVhLTBjN2ItNDJkZC05OTYzLWViZWExODY0YTQ0ZCJ9",
     repoUrl: "https://github.com/Priyansh9112004/rohit-sharma-career-analysis-dashboard",
     liveUrl: "https://app.powerbi.com/links/UJBdZJVT5d?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
   }

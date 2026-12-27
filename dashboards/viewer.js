@@ -36,7 +36,9 @@
   const stageModeEl = document.getElementById("vStageModeText");
 
   const iframeShell = document.getElementById("vEmbedIframeShell");
+  const iframeLoader = document.getElementById("vIframeLoader");
   const iframeEl = document.getElementById("vPowerBiIframe");
+  let loaderTimer = null;
 
   const fbPanel = document.getElementById("vFallbackPanel");
   const fbKicker = document.getElementById("vFallbackKicker");
@@ -159,69 +161,85 @@
       stageModeEl.textContent = "LIVE INTERACTIVE POWER BI EMBED";
       iframeShell.hidden = false;
       fbPanel.hidden = true;
+      refSection.hidden = true;
+
+      if (loaderTimer) clearTimeout(loaderTimer);
+      if (iframeLoader) iframeLoader.hidden = false;
+      iframeEl.onload = () => {
+        if (loaderTimer) clearTimeout(loaderTimer);
+        if (iframeLoader) iframeLoader.hidden = true;
+      };
+      loaderTimer = setTimeout(() => {
+        if (iframeLoader) iframeLoader.hidden = true;
+      }, 9000);
+
       iframeEl.title = `${p.title} — Interactive Power BI Report`;
       iframeEl.src = p.embedUrl;
-    } else {
-      stageModeEl.textContent = st.label.toUpperCase();
-      iframeEl.src = "about:blank";
-      iframeShell.hidden = true;
-      fbPanel.hidden = false;
-      fbActions.innerHTML = "";
-      fbFacts.innerHTML = "";
-
-      if (st.kind === "org") {
-        fbKicker.textContent = "EMBED STATUS // TENANT SHARE LINK BLOCKS ANONYMOUS IFRAME";
-        fbHeadline.textContent = "Organization Link Active — Publish to Web Needed for Public Embed";
-        fbBody.textContent =
-          "This report is already published to Microsoft Power BI Service, but its existing link uses tenant sharing (/links/?ctid=...), which sends X-Frame-Options: deny and requires an organization Microsoft 365 login inside browsers. To embed live interactively for public visitors, the report owner must generate a public Publish-to-Web embed URL (app.powerbi.com/view?r=...) in Power BI Service.";
-
-        addFact("EXISTING POWER BI URL", "Tenant Share (/links/) — Blocked in public iframes (CSP frame-ancestors)");
-        addFact("LOCAL PBIX ACCESS", p.pbixUrl ? "Direct verified .pbix download ready via Power BI File ↓" : "Not available");
-        addFact("NEXT OWNER STEP", "Power BI Service → File → Embed report → Publish to web (public)");
-
-        const openOrg = document.createElement("a");
-        openOrg.href = p.liveUrl;
-        openOrg.target = "_blank";
-        openOrg.rel = "noopener noreferrer";
-        openOrg.className = "v-btn v-btn-primary";
-        openOrg.textContent = "Open in Power BI Service (Org Sign-In) ↗";
-        fbActions.appendChild(openOrg);
-      } else if (st.kind === "private") {
-        fbKicker.textContent = "HEALTHCARE GOVERNANCE // PRIVATE REPOSITORY PROTECTED";
-        fbHeadline.textContent = "Public Iframe Embedding Blocked by Privacy Safeguards";
-        fbBody.textContent =
-          "YPSM Hospital Analytics is stored in a PRIVATE GitHub repository and models 18 hospital tables (including 18,000 synthetic patient records with names and dates of birth). Even though the dataset is synthetic with masked contacts, unauthenticated public Publish-to-Web embedding and public .pbix redistribution are intentionally avoided. Use authenticated Power BI Workspace / App-Owns-Data embedding or inspect all 7 verified report pages below.";
-
-        addFact("REPOSITORY VISIBILITY", "PRIVATE (Priyansh9112004/YPSM-Hospital-Analytics)");
-        addFact("POWER BI PROJECT", "7-page PBIP/TMDL semantic model, 53 DAX measures, 565,257 rows");
-        addFact("RECOMMENDED EMBED", "Authenticated Power BI Workspace or Entra App-Owns-Data");
-      } else {
-        fbKicker.textContent = "UNPUBLISHED REPORT // AWAITING POWER BI SERVICE LOGIN";
-        fbHeadline.textContent = "Built Locally in PBIP — Not Yet Published to Power BI Service";
-        fbBody.textContent =
-          "YPSM College (9 report pages, 21 tables, 61 verified DAX measures) is finalized in Power BI Project (PBIP/TMDL) format on synthetic demo data and has not yet been published to Power BI Service. Publishing and enabling Publish to Web requires interactive Microsoft 365 owner authentication in Power BI Desktop and Power BI Service.";
-
-        addFact("MODEL FORMAT", "PBIP / PBIR / TMDL on synthetic portfolio demo data (Students15[religion] excluded)");
-        addFact("PROJECT DOWNLOAD", p.pbixUrl ? "Finalized PBIP/TMDL bundle ZIP available on public GitHub" : "Unavailable");
-        addFact("NEXT OWNER STEP", "Sign in inside Power BI Desktop → Publish → Create Publish-to-Web URL");
-      }
-
-      if (p.pbixUrl) {
-        const dlBtn = document.createElement("a");
-        dlBtn.href = p.pbixUrl;
-        dlBtn.target = "_blank";
-        dlBtn.rel = "noopener noreferrer";
-        dlBtn.className = "v-btn v-btn-secondary";
-        dlBtn.textContent = p.pbixLabel || "Power BI File ↓";
-        fbActions.appendChild(dlBtn);
-      }
-
-      const jumpShots = document.createElement("a");
-      jumpShots.href = "#vReferenceSection";
-      jumpShots.className = "v-btn v-btn-ghost";
-      jumpShots.textContent = `View ${p.screenshots ? p.screenshots.length : 0} Verified Static Pages ↓`;
-      fbActions.appendChild(jumpShots);
+      return;
     }
+
+    if (loaderTimer) clearTimeout(loaderTimer);
+    if (iframeLoader) iframeLoader.hidden = true;
+    iframeEl.onload = null;
+    stageModeEl.textContent = st.label.toUpperCase();
+    iframeEl.src = "about:blank";
+    iframeShell.hidden = true;
+    fbPanel.hidden = false;
+    fbActions.innerHTML = "";
+    fbFacts.innerHTML = "";
+
+    if (st.kind === "org") {
+      fbKicker.textContent = "EMBED STATUS // TENANT SHARE LINK BLOCKS ANONYMOUS IFRAME";
+      fbHeadline.textContent = "Organization Link Active — Publish to Web Needed for Public Embed";
+      fbBody.textContent =
+        "This report is already published to Microsoft Power BI Service, but its existing link uses tenant sharing (/links/?ctid=...), which sends X-Frame-Options: deny and requires an organization Microsoft 365 login inside browsers. To embed live interactively for public visitors, the report owner must generate a public Publish-to-Web embed URL (app.powerbi.com/view?r=...) in Power BI Service.";
+
+      addFact("EXISTING POWER BI URL", "Tenant Share (/links/) — Blocked in public iframes (CSP frame-ancestors)");
+      addFact("LOCAL PBIX ACCESS", p.pbixUrl ? "Direct verified .pbix download ready via Power BI File ↓" : "Not available");
+      addFact("NEXT OWNER STEP", "Power BI Service → File → Embed report → Publish to web (public)");
+
+      const openOrg = document.createElement("a");
+      openOrg.href = p.liveUrl;
+      openOrg.target = "_blank";
+      openOrg.rel = "noopener noreferrer";
+      openOrg.className = "v-btn v-btn-primary";
+      openOrg.textContent = "Open in Power BI Service (Org Sign-In) ↗";
+      fbActions.appendChild(openOrg);
+    } else if (st.kind === "private") {
+      fbKicker.textContent = "HEALTHCARE GOVERNANCE // PRIVATE REPOSITORY PROTECTED";
+      fbHeadline.textContent = "Public Iframe Embedding Blocked by Privacy Safeguards";
+      fbBody.textContent =
+        "YPSM Hospital Analytics is stored in a PRIVATE GitHub repository and models 18 hospital tables (including 18,000 synthetic patient records with names and dates of birth). Even though the dataset is synthetic with masked contacts, unauthenticated public Publish-to-Web embedding and public .pbix redistribution are intentionally avoided. Use authenticated Power BI Workspace / App-Owns-Data embedding or inspect all 7 verified report pages below.";
+
+      addFact("REPOSITORY VISIBILITY", "PRIVATE (Priyansh9112004/YPSM-Hospital-Analytics)");
+      addFact("POWER BI PROJECT", "7-page PBIP/TMDL semantic model, 53 DAX measures, 565,257 rows");
+      addFact("RECOMMENDED EMBED", "Authenticated Power BI Workspace or Entra App-Owns-Data");
+    } else {
+      fbKicker.textContent = "UNPUBLISHED TO WEB // PUBLISHED TO WORKSPACE, AWAITING PUBLIC EMBED CODE";
+      fbHeadline.textContent = "Published to Private Workspace — Publish to Web Needed";
+      fbBody.textContent =
+        "YPSM College (sanitized 9-page, 21-table, 61-DAX model with Students15[religion] and DOB removed) has been published to the owner's Power BI Service workspace. Generating a public Publish-to-Web iframe URL (app.powerbi.com/view?r=...) requires signing into Power BI Service in the browser and owner confirmation.";
+
+      addFact("MODEL FORMAT", "Sanitized 9-page .pbix + PBIP/TMDL on synthetic demo data (religion & DOB removed)");
+      addFact("PBIX DOWNLOAD", p.pbixUrl ? "Direct sanitized .pbix download ready via Power BI File ↓" : "Unavailable");
+      addFact("NEXT OWNER STEP", "Sign into app.powerbi.com → File → Embed report → Publish to web (public)");
+    }
+
+    if (p.pbixUrl) {
+      const dlBtn = document.createElement("a");
+      dlBtn.href = p.pbixUrl;
+      dlBtn.target = "_blank";
+      dlBtn.rel = "noopener noreferrer";
+      dlBtn.className = "v-btn v-btn-secondary";
+      dlBtn.textContent = p.pbixLabel || "Power BI File ↓";
+      fbActions.appendChild(dlBtn);
+    }
+
+    const jumpShots = document.createElement("a");
+    jumpShots.href = "#vReferenceSection";
+    jumpShots.className = "v-btn v-btn-ghost";
+    jumpShots.textContent = `View ${p.screenshots ? p.screenshots.length : 0} Verified Static Pages ↓`;
+    fbActions.appendChild(jumpShots);
 
     renderReferenceGallery(p);
   }

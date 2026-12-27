@@ -80,6 +80,11 @@
 
       <!-- True Live Interactive Power BI Iframe (Rendered ONLY when a verified public embedUrl is configured) -->
       <div class="embed-iframe-shell" id="vEmbedIframeShell" hidden>
+        <div class="embed-loading-overlay" id="vIframeLoader" hidden aria-live="polite">
+          <div class="embed-spinner" aria-hidden="true"></div>
+          <span class="embed-loader-title">Loading Interactive Power BI Report...</span>
+          <span class="embed-loader-sub">Initializing Microsoft Power BI visuals, slicers &amp; cross-filters</span>
+        </div>
         <iframe
           id="vPowerBiIframe"
           title="Interactive Power BI Dashboard"

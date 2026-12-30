@@ -2755,11 +2755,46 @@ main .section.reveal-active {
   color: #fff;
 }
 
-.btn-pbi-file.is-disabled {
-  opacity: 0.56;
-  color: var(--soft);
-  border-color: rgba(255, 255, 255, 0.14);
-  cursor: not-allowed;
+.btn-pbi-file.is-protected {
+  background: rgba(255, 42, 95, 0.08);
+  border-color: rgba(255, 110, 152, 0.44);
+  color: #ffc2d4;
+  cursor: pointer;
+}
+
+.btn-pbi-file.is-protected:hover {
+  background: rgba(255, 42, 95, 0.16);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-pbi-file.is-audit-hold {
+  background: rgba(245, 158, 11, 0.09);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+  cursor: pointer;
+}
+
+.btn-pbi-file.is-audit-hold:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #f59e0b;
+  color: #fff;
+}
+
+.active-project-pbix-note {
+  margin-top: 6px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  border-left: 2px solid var(--primary);
+  background: rgba(255, 42, 95, 0.1);
+  color: #ffd9e4;
+  font: 500 12px/1.55 var(--font-mono);
+}
+
+.active-project-pbix-note.is-audit-hold {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  color: #fef3c7;
 }
 
 .btn-show-dashboard {

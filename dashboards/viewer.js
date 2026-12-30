@@ -57,7 +57,10 @@
       return { kind: "live", label: "Interactive Embed Live" };
     }
     if (p.repoPrivate) {
-      return { kind: "private", label: "Private Repository • Auth Governance" };
+      return { kind: "private", label: "Private Repository • PBIX Protected" };
+    }
+    if (p.pbixStatus === "audit-hold") {
+      return { kind: "audit", label: "Audit Hold • Approval Pending" };
     }
     if (p.liveUrl && p.liveUrl.includes("app.powerbi.com/links/")) {
       return { kind: "org", label: "Org Share Link • Publish-to-Web Needed" };
@@ -151,8 +154,21 @@
     } else {
       pbixBtn.hidden = true;
       pbixLockedBtn.hidden = false;
-      pbixLockedBtn.textContent = p.pbixMissingLabel || "PBIX Private 🔒";
-      pbixLockedBtn.title = p.pbixMissingReason || "Power BI file is private or unavailable for public download.";
+      const isHold = p.pbixStatus === "audit-hold";
+      pbixLockedBtn.className = `v-btn ${isHold ? "v-btn-audit" : "v-btn-protected"}`;
+      pbixLockedBtn.textContent = p.pbixMissingLabel || "PBIX Protected (Private) 🔒";
+      pbixLockedBtn.title = p.pbixMissingReason || "Power BI file is intentionally protected from public download.";
+      pbixLockedBtn.onclick = () => {
+        if (!fbPanel) return;
+        fbPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        fbPanel.classList.remove("is-highlighted");
+        void fbPanel.offsetWidth;
+        fbPanel.classList.add("is-highlighted");
+        const pbixFact = fbFacts && fbFacts.querySelector("[data-fact='pbix']");
+        if (pbixFact) {
+          pbixFact.classList.add("is-highlighted");
+        }
+      };
     }
 
     renderTabs();
@@ -185,6 +201,7 @@
     iframeEl.src = "about:blank";
     iframeShell.hidden = true;
     fbPanel.hidden = false;
+    fbPanel.classList.remove("is-highlighted");
     fbActions.innerHTML = "";
     fbFacts.innerHTML = "";
 
@@ -206,14 +223,28 @@
       openOrg.textContent = "Open in Power BI Service (Org Sign-In) ↗";
       fbActions.appendChild(openOrg);
     } else if (st.kind === "private") {
-      fbKicker.textContent = "HEALTHCARE GOVERNANCE // PRIVATE REPOSITORY PROTECTED";
-      fbHeadline.textContent = "Public Iframe Embedding Blocked by Privacy Safeguards";
+      fbKicker.textContent = "HEALTHCARE GOVERNANCE // INTENTIONALLY PRIVATE";
+      fbHeadline.textContent = "Public PBIX Download & Live Embed Protected by Privacy Safeguards";
       fbBody.textContent =
-        "YPSM Hospital Analytics is stored in a PRIVATE GitHub repository and models 18 hospital tables (including 18,000 synthetic patient records with names and dates of birth). Even though the dataset is synthetic with masked contacts, unauthenticated public Publish-to-Web embedding and public .pbix redistribution are intentionally avoided. Use authenticated Power BI Workspace / App-Owns-Data embedding or inspect all 7 verified report pages below.";
+        "YPSM Hospital Analytics is stored in a PRIVATE GitHub repository and models 18 synthetic hospital tables (565,257 rows, including 18,000 synthetic patient records with names, dates of birth, and masked contacts). Public Publish-to-Web embedding and public .pbix redistribution are intentionally disabled to maintain strict healthcare governance — inspect all 7 high-resolution verified report pages below.";
 
       addFact("REPOSITORY VISIBILITY", "PRIVATE (Priyansh9112004/YPSM-Hospital-Analytics)");
-      addFact("POWER BI PROJECT", "7-page PBIP/TMDL semantic model, 53 DAX measures, 565,257 rows");
-      addFact("RECOMMENDED EMBED", "Authenticated Power BI Workspace or Entra App-Owns-Data");
+      addFact("PBIX DISTRIBUTION", "Intentionally Protected (Private) — Excluded from public downloads", "pbix");
+      addFact("RECOMMENDED ACCESS", "Authenticated Power BI Workspace / Entra App-Owns-Data + 7 Static Pages Below");
+    } else if (st.kind === "audit") {
+      fbKicker.textContent = "DATA-SAFETY AUDIT HOLD // OWNER APPROVAL REQUIRED";
+      fbHeadline.textContent =
+        p.id === "ypsm-college"
+          ? "YPSM College PBIX & Public Embed Held Pending Full Field Approval"
+          : "HR Analytics PBIX & Public Embed Held Pending Compensation Field Approval";
+      fbBody.textContent =
+        p.repoAccessNote ||
+        p.pbixMissingReason ||
+        "This report is paused from public Publish-to-Web embedding and direct PBIX distribution until final data-safety approval is confirmed.";
+
+      addFact("PUBLIC EMBED STATUS", "Withheld (Publish-to-Web not enabled without explicit clearance)");
+      addFact("PBIX DISTRIBUTION", p.pbixMissingReason || "Audit Hold — Pending Owner Review", "pbix");
+      addFact("NEXT OWNER ACTION", "Approve remaining synthetic fields or release a further anonymized PBIX copy");
     } else {
       fbKicker.textContent = "UNPUBLISHED TO WEB // PUBLISHED TO WORKSPACE, AWAITING PUBLIC EMBED CODE";
       fbHeadline.textContent = "Published to Private Workspace — Publish to Web Needed";
@@ -244,9 +275,10 @@
     renderReferenceGallery(p);
   }
 
-  function addFact(label, val) {
+  function addFact(label, val, factKey = "") {
     const box = document.createElement("div");
     box.className = "fallback-fact";
+    if (factKey) box.dataset.fact = factKey;
     const s = document.createElement("strong");
     s.textContent = label;
     const p = document.createElement("span");

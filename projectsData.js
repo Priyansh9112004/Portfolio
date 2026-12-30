@@ -55,9 +55,10 @@ window.PORTFOLIO_PROJECTS = [
     repoPrivate: true,
     repoAccessNote:
       "Private Repository — code and raw files stay private while the verified architecture and all 7 high-resolution dashboard pages are inspectable directly in this portfolio.",
-    pbixMissingLabel: "PBIX Private 🔒",
+    pbixStatus: "private",
+    pbixMissingLabel: "PBIX Protected (Private) 🔒",
     pbixMissingReason:
-      "Private healthcare repository — local backup PBIX (11.09 MB, Page 1 draft) and final 7-page PBIP remain private to protect synthetic patient schema.",
+      "Intentionally private healthcare PBIX (18 synthetic hospital tables, 565,257 rows). Withheld from public download to protect patient schema privacy — inspect all 7 verified dashboard pages on-site.",
     embedUrl: "",
     tags: ["Python", "Pandas", "MySQL", "SQL", "Excel", "Power BI", "DAX", "TMDL / PBIP"],
     screenshots: [
@@ -89,6 +90,13 @@ window.PORTFOLIO_PROJECTS = [
       "Applied Antigravity-assisted semantic auditing and PBIR/TMDL scripting to streamline 236 visual layouts, iterate Deneb Vega-Lite specs, and document star-schema refinements.",
     verification:
       "Independently validated all 61 DAX measures against live Power BI Desktop VertiPaq across 7 cross-filter test matrices (including USERELATIONSHIP + CROSSFILTER on faculty schedules), schema checks, and visual review of all 9 report pages.",
+    repoAccessNote:
+      "Audit Hold — beyond religion and date-of-birth exclusions, full model review found synthetic student, applicant, and faculty names, categories, receipt IDs, hostel room/bed numbers, and support-case links inside the DataModel. Interactive Publish-to-Web and public PBIX download are paused pending owner approval.",
+    pbixStatus: "audit-hold",
+    pbixMissingLabel: "PBIX Audit Hold 🔒",
+    pbixMissingReason:
+      "Full PBIX audit found remaining synthetic person-level & case-link fields (student names, applicant names, faculty names, admission category, receipt IDs, hostel room/bed numbers, and Disciplinary Review links) beyond religion and DOB. Held pending owner approval or complete anonymization.",
+    embedUrl: "",
     tags: ["Power BI", "DAX", "TMDL / PBIP", "Power Query", "SQL (MySQL)", "Python", "Excel", "Deneb"],
     screenshots: [
       "./Assets/ypsm-college/01_College_Overview.png",
@@ -101,11 +109,6 @@ window.PORTFOLIO_PROJECTS = [
       "./Assets/ypsm-college/08_Campus_Services.png",
       "./Assets/ypsm-college/09_Faculty_and_Timetable.png"
     ],
-    pbixUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard/releases/download/v1.0-pbix/YPSM_College_Intelligence.pbix",
-    pbixLabel: "Power BI File (.pbix) ↓",
-    pbixTitle:
-      "Download sanitized 9-page YPSM_College_Intelligence.pbix (5.23 MB, synthetic demo data; religion & DOB excluded, original PBIP untouched)",
-    embedUrl: "",
     repoUrl: "https://github.com/Priyansh9112004/YPSM-College-Student-Academic-Intelligence-Dashboard"
   },
   {
@@ -181,12 +184,14 @@ window.PORTFOLIO_PROJECTS = [
     ],
     tags: ["Power BI", "Power Query", "Excel"],
     screenshots: ["./Assets/HR.png"],
-    pbixUrl: "https://github.com/Priyansh9112004/HR-Analytics-Dashboard/raw/main/HR.pbix",
-    pbixLabel: "Power BI File (.pbix) ↓",
-    pbixTitle: "Download HR.pbix (0.31 MB)",
+    repoAccessNote:
+      "Audit Hold — visuals bind aggregate workforce demographics only and rows use synthetic IBM STAFF-# IDs (0 real names/emails/phones), while the underlying DataModel contains salary/rate columns (Monthly Income, Daily/Hourly Rate, Percent Salary Hike). Paused pending owner release confirmation.",
+    pbixStatus: "audit-hold",
+    pbixMissingLabel: "PBIX Audit Hold 🔒",
+    pbixMissingReason:
+      "HR.pbix visuals show aggregate attrition metrics only (synthetic IBM STAFF-1..STAFF-1470 rows, 0 names/emails), but the cached DataModel contains sample salary columns (Monthly Income, Daily/Hourly Rate, Percent Salary Hike). Public embed and download are held pending owner approval.",
     embedUrl: "",
-    repoUrl: "https://github.com/Priyansh9112004/HR-Analytics-Dashboard",
-    liveUrl: "https://app.powerbi.com/links/6czq0Pu778?ctid=2864f9ea-0c7b-42dd-9963-ebea1864a44d&pbi_source=linkShare"
+    repoUrl: "https://github.com/Priyansh9112004/HR-Analytics-Dashboard"
   },
   {
     id: "ecommerce-sales",

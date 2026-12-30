@@ -78,8 +78,8 @@ Target roles:
 ## Architecture Notes
 
 - Zero-build static vanilla web architecture (`index.htm`, `style.css`, `script.js`, `projectsData.js`, `heroShards.js`, `venomEngine.js`) powered by Three.js and GSAP.
-- **Projects Showcase** (`window.PORTFOLIO_PROJECTS` in [`projectsData.js`](./projectsData.js)) automatically controls tab order, 3D stage previews, slideshow navigation, private-repo labeling, verified `.pbix` download links (including sanitized separate `YPSM_College_Intelligence.pbix` while preserving hospital privacy), interactive embed status, and modal galleries.
-- **Dedicated Dashboard Viewer (`/dashboards/`)** (`dashboards/index.html`, `dashboards/viewer.css`, `dashboards/viewer.js`) provides an 8-project switcher, `← Return to Portfolio` navigation, full-screen staging, loading overlay (`#vIframeLoader`) + direct `app.powerbi.com/view?r=...` interactive iframe mounting (hiding the static gallery once live), and transparent Org Share / Privacy Governance fallbacks.
+- **Projects Showcase** (`window.PORTFOLIO_PROJECTS` in [`projectsData.js`](./projectsData.js)) automatically controls tab order, 3D stage previews, slideshow navigation, private-repo & audit-hold governance pills, verified `.pbix` downloads for the 5 safety-approved public projects, live interactive `Publish to web` embeds, and modal galleries.
+- **Dedicated Dashboard Viewer (`/dashboards/`)** (`dashboards/index.html`, `dashboards/viewer.css`, `dashboards/viewer.js`) provides an 8-project switcher, `← Return to Portfolio` navigation, full-screen staging, loading overlay (`#vIframeLoader`) + direct `app.powerbi.com/view?r=...` interactive iframe mounting for the 5 approved public reports (`CRICKET 360`, `Financial Fraud`, `E-Commerce Sales`, `OLA Rides`, `Rohit Sharma`), and explicit Privacy/Audit-Hold disclosures (`YPSM Hospital` strictly private; `YPSM College` and `HR Analytics` held pending field-level release approval).
 
 ---
 

@@ -93,6 +93,7 @@
           pbixUrl: typeof item.pbixUrl === "string" ? item.pbixUrl.trim() : "",
           pbixLabel: typeof item.pbixLabel === "string" ? item.pbixLabel.trim() : "",
           pbixTitle: typeof item.pbixTitle === "string" ? item.pbixTitle.trim() : "",
+          pbixStatus: typeof item.pbixStatus === "string" ? item.pbixStatus.trim() : "",
           pbixMissingLabel: typeof item.pbixMissingLabel === "string" ? item.pbixMissingLabel.trim() : "",
           pbixMissingReason: typeof item.pbixMissingReason === "string" ? item.pbixMissingReason.trim() : "",
           embedUrl: typeof item.embedUrl === "string" ? item.embedUrl.trim() : "",
@@ -649,6 +650,7 @@
     const verifyWrapEl = document.getElementById("activeProjectVerifyWrap");
     const verifyTextEl = document.getElementById("activeProjectVerifyText");
     const accessNoteEl = document.getElementById("activeProjectAccessNote");
+    const pbixNoteEl = document.getElementById("activeProjectPbixNote");
     const tagsEl = document.getElementById("activeProjectTags");
     const linksEl = document.getElementById("activeProjectLinks");
 
@@ -939,6 +941,10 @@
         accessNoteEl.hidden = !proj.repoAccessNote;
         accessNoteEl.textContent = proj.repoAccessNote;
       }
+      if (pbixNoteEl) {
+        pbixNoteEl.hidden = true;
+        pbixNoteEl.textContent = "";
+      }
 
       if (tagsEl) {
         tagsEl.innerHTML = "";
@@ -982,10 +988,25 @@
         } else {
           const locked = document.createElement("button");
           locked.type = "button";
-          locked.disabled = true;
-          locked.className = "glass-chip btn-pbi-file is-disabled";
-          locked.textContent = proj.pbixMissingLabel || "PBIX Private 🔒";
+          const isHold = proj.pbixStatus === "audit-hold";
+          locked.className = `glass-chip btn-pbi-file ${isHold ? "is-audit-hold" : "is-protected"}`;
+          locked.textContent = proj.pbixMissingLabel || "PBIX Protected (Private) 🔒";
+          locked.setAttribute("aria-expanded", "false");
+          locked.setAttribute(
+            "aria-label",
+            `${locked.textContent} — click to read data protection details`
+          );
           if (proj.pbixMissingReason) locked.title = proj.pbixMissingReason;
+          locked.addEventListener("click", () => {
+            if (!pbixNoteEl) return;
+            const willOpen = pbixNoteEl.hidden;
+            pbixNoteEl.textContent =
+              proj.pbixMissingReason ||
+              "Source PBIX file is intentionally withheld under project data-privacy governance.";
+            pbixNoteEl.classList.toggle("is-audit-hold", isHold);
+            pbixNoteEl.hidden = !willOpen;
+            locked.setAttribute("aria-expanded", String(willOpen));
+          });
           linksEl.appendChild(locked);
         }
 
@@ -1758,8 +1779,19 @@
       } else {
         modalPbix.hidden = true;
         modalPbixLocked.hidden = false;
-        modalPbixLocked.textContent = p.pbixMissingLabel || "PBIX Private 🔒";
+        const isHold = p.pbixStatus === "audit-hold";
+        modalPbixLocked.className = `glass-chip btn-pbi-file modal-action-link ${isHold ? "is-audit-hold" : "is-protected"}`;
+        modalPbixLocked.textContent = p.pbixMissingLabel || "PBIX Protected (Private) 🔒";
         if (p.pbixMissingReason) modalPbixLocked.title = p.pbixMissingReason;
+        modalPbixLocked.onclick = () => {
+          if (!modalAccessNote) return;
+          modalAccessNote.hidden = false;
+          modalAccessNote.textContent =
+            p.pbixMissingReason ||
+            p.repoAccessNote ||
+            "This PBIX file is intentionally protected from public redistribution.";
+          modalAccessNote.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
       }
     }
     if (modalLive) {

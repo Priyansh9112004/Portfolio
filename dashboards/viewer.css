@@ -186,10 +186,29 @@ button:disabled {
   color: #fff;
 }
 
-.v-btn-secondary.is-disabled {
-  opacity: 0.56;
-  color: var(--soft);
-  border-color: rgba(255, 255, 255, 0.14);
+.v-btn-secondary.is-disabled,
+.v-btn-protected {
+  background: rgba(255, 42, 95, 0.08);
+  border: 1px solid rgba(255, 110, 152, 0.44);
+  color: #ffc2d4;
+}
+
+.v-btn-protected:hover {
+  background: rgba(255, 42, 95, 0.18);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.v-btn-audit {
+  background: rgba(245, 158, 11, 0.09);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.v-btn-audit:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #f59e0b;
+  color: #fff;
 }
 
 .v-btn-primary {
@@ -413,6 +432,16 @@ button:disabled {
   background:
     radial-gradient(80% 70% at 50% 0%, rgba(255, 42, 95, 0.1), transparent 65%),
     rgba(9, 4, 8, 0.92);
+  transition: box-shadow 0.3s ease;
+}
+
+.embed-fallback-panel.is-highlighted {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 74, 128, 0.72);
+}
+
+.fallback-fact.is-highlighted {
+  border-color: rgba(255, 133, 179, 0.65);
+  background: rgba(255, 42, 95, 0.12);
 }
 
 .fallback-inner {

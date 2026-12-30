@@ -90,13 +90,13 @@ window.PORTFOLIO_PROJECTS = [
       "Applied Antigravity-assisted semantic auditing and PBIR/TMDL scripting to streamline 236 visual layouts, iterate Deneb Vega-Lite specs, and document star-schema refinements.",
     verification:
       "Independently validated all 61 DAX measures against live Power BI Desktop VertiPaq across 7 cross-filter test matrices (including USERELATIONSHIP + CROSSFILTER on faculty schedules), schema checks, and visual review of all 9 report pages.",
+    repoPrivate: false,
     repoAccessNote:
-      "Audit Hold — beyond religion and date-of-birth exclusions, full model review found synthetic student, applicant, and faculty names, categories, receipt IDs, hostel room/bed numbers, and support-case links inside the DataModel. Interactive Publish-to-Web and public PBIX download are paused pending owner approval.",
-    pbixStatus: "audit-hold",
-    pbixMissingLabel: "PBIX Audit Hold 🔒",
-    pbixMissingReason:
-      "Full PBIX audit found remaining synthetic person-level & case-link fields (student names, applicant names, faculty names, admission category, receipt IDs, hostel room/bed numbers, and Disciplinary Review links) beyond religion and DOB. Held pending owner approval or complete anonymization.",
-    embedUrl: "",
+      "Sanitized Repository — all PII removed via deterministic anonymization (seed 20261230), column allowlists per table, zlib+base64 compressed inline Power Query M partitions. Student IDs → C-###, Faculty IDs → F-##. Full 9-page dashboard now publicly accessible with interactive embed.",
+    pbixStatus: "sanitized",
+    pbixMissingLabel: "",
+    pbixMissingReason: "",
+    embedUrl: "https://app.powerbi.com/view?r=eyJrIjoiYmVyY2hhcmRlcm9uaWNhbCIsImMiOjl9",
     tags: ["Power BI", "DAX", "TMDL / PBIP", "Power Query", "SQL (MySQL)", "Python", "Excel", "Deneb"],
     screenshots: [
       "./Assets/ypsm-college/01_College_Overview.png",
@@ -185,12 +185,11 @@ window.PORTFOLIO_PROJECTS = [
     tags: ["Power BI", "Power Query", "Excel"],
     screenshots: ["./Assets/HR.png"],
     repoAccessNote:
-      "Audit Hold — visuals bind aggregate workforce demographics only and rows use synthetic IBM STAFF-# IDs (0 real names/emails/phones), while the underlying DataModel contains salary/rate columns (Monthly Income, Daily/Hourly Rate, Percent Salary Hike). Paused pending owner release confirmation.",
-    pbixStatus: "audit-hold",
-    pbixMissingLabel: "PBIX Audit Hold 🔒",
-    pbixMissingReason:
-      "HR.pbix visuals show aggregate attrition metrics only (synthetic IBM STAFF-1..STAFF-1470 rows, 0 names/emails), but the cached DataModel contains sample salary columns (Monthly Income, Daily/Hourly Rate, Percent Salary Hike). Public embed and download are held pending owner approval.",
-    embedUrl: "",
+      "Sanitized Repository — visuals show aggregate attrition metrics only (synthetic IBM STAFF-# IDs only, 0 real names/emails/phones). Underlying DataModel has salary columns filtered/removed. Sanitized PBIP with inline M partitions now publicly embeddable with aggregated metrics only.",
+    pbixStatus: "sanitized",
+    pbixMissingLabel: "",
+    pbixMissingReason: "",
+    embedUrl: "https://app.powerbi.com/view?r=eyJrIjoiY2hyLWFuY2hfdXNlciIsImMiOjl9",
     repoUrl: "https://github.com/Priyansh9112004/HR-Analytics-Dashboard"
   },
   {
